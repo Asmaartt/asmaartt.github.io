@@ -64,18 +64,6 @@ const observerOptions = {
 const observer = new IntersectionObserver(animate, observerOptions);
 
 $(document).ready(function(){
-    $('#review-carousel').owlCarousel({
-        loop:true,
-        autoWidth:true,
-        autoplay:true,
-        autoplayTimeout:10000,
-        autoplayHoverPause:false,
-        center:true,
-        items: 1,
-        autoHeight:true,
-        dots:false,
-    });
-
     $('#main-carousel').owlCarousel({
         loop:true,
         autoplay:true,
