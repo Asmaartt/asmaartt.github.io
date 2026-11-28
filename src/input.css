@@ -23,6 +23,8 @@ html {
 }
 
 html, body {
+    background-color: #ffffff;
+    color-scheme: light;
     max-width: 100%;
     overflow-x: hidden;
     /* This prevents the "bounce" effect on some mobile browsers */
@@ -102,11 +104,6 @@ blockquote:after {
     overflow: auto;
     display: flex;
     scroll-snap-type: x mandatory;
-}
-
-.feedback {
-    background-color: rgba(255, 255, 255, 0.75);
-    border-radius: 3rem;
 }
 
 .gallery-item {
