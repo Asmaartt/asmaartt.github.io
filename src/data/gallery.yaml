@@ -80,19 +80,6 @@ paints:
       - /img/cosmos_1.jpg
       - /img/cosmos_3.JPG
     available: true
-  - name: Aqua Réflection
-    price: 250
-    description: |
-      Oeuvre d'art originale (2023)
-      Peinture acrylique sur toile.
-      Taille 60x80cm (profondeur 1,5cm)
-      Les contours sont peins en noir. Signature sur la face, en bas à droite.
-    size: 60"x80"
-    pictures:
-      - /img/IMG_6741.jpeg
-      - /img/aquareflec_1.jpg
-      - /img/aquareflec_3.JPG
-    available: true
   - name: Eclipse de bonheur
     price: 250
     description: |
