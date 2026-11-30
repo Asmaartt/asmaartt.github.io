@@ -68,7 +68,7 @@ paints:
       - /img/frontiere11.jpeg
     available: true
   - name: Cosmos
-    price: 250
+    price: 270
     description: |
       Oeuvre d'art originale. (2023)
       Peinture acrylique abstraite sur toile.
@@ -81,7 +81,7 @@ paints:
       - /img/cosmos_3.JPG
     available: true
   - name: Aqua Réflection
-    price: 280
+    price: 250
     description: |
       Oeuvre d'art originale (2023)
       Peinture acrylique sur toile.
@@ -94,7 +94,7 @@ paints:
       - /img/aquareflec_3.JPG
     available: true
   - name: Eclipse de bonheur
-    price: 300
+    price: 250
     description: |
       Oeuvre d'art originale (2022)
       Peinture acrylique sur toile.
@@ -107,7 +107,7 @@ paints:
       - /img/eclipse_1.JPG
     available: true
   - name: Jaguard
-    price: 400
+    price: 300
     description: |
       Oeuvre d'art originale (2022)
       Peinture acrylique sur toile.
