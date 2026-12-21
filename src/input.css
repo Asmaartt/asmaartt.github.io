@@ -161,7 +161,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: var(--display-weight
 
 /* works: each painting opens from a small frame to full size as it reaches the screen, one at a time, then scrolls away */
 .rws { border-top: 1px solid var(--line); }
-.rw { display: block; height: 145svh; }
+.rw { display: block; height: 290svh; }
 .rw__stage { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; padding: var(--nav-h) var(--pad) var(--s-5); background: var(--bg); isolation: isolate; overflow: clip; }
 .rw__img { display: block; height: calc(100svh - var(--nav-h) - 240px); margin-bottom: 170px; max-width: 100%; transform: scale(var(--s, 1)); will-change: transform; }
 .rw__img picture { display: block; height: 100%; }
