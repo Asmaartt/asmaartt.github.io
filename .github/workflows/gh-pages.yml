@@ -20,11 +20,11 @@ jobs:
       # the previous site stays reachable under /ancien/
       - uses: actions/checkout@v4
         with:
-          ref: gh-pages
+          ref: gh-pages-legacy
           path: legacy
       - run: sh scripts/legacy.sh legacy public/ancien
 
       - uses: JamesIves/github-pages-deploy-action@4.1.5
         with:
-          branch: gh-pages-v2
+          branch: gh-pages
           folder: public
