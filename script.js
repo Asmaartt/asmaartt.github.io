@@ -36,13 +36,15 @@ document.addEventListener('click', (e) => {
 (function navBar() {
     const nav = document.getElementById('nav');
     if (!nav) return;
-    let last = window.scrollY;
+    let last = window.scrollY, up = 0;
     const update = () => {
         const y = window.scrollY;
         nav.classList.toggle('is-scrolled', y > 24);
         const menuOpen = document.getElementById('menu-container')?.classList.contains('is-open');
-        nav.classList.toggle('is-hidden', !menuOpen && y > 400 && y > last + 4);
-        if (y < last - 4) nav.classList.remove('is-hidden');
+        // back only after a real scroll upwards: a focus, a layout shift or a small jump must not bring it back
+        up = y < last ? up + (last - y) : 0;
+        if (y > 400 && y > last + 4 && !menuOpen) nav.classList.add('is-hidden');
+        else if (up > 60 || y <= 400 || menuOpen) nav.classList.remove('is-hidden');
         last = y;
     };
     update();
