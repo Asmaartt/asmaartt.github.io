@@ -1,35 +1,36 @@
-<nav class="container flex flex-wrap justify-between lg:bg-transparent p-4 mx-auto max-w-full sticky top-0 lg:relative z-50">
-  <div>
-    <a href="index.html">
-      <img src="/img/logo.png" class="h-10">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="nav" id="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="index.html" aria-label="Asmaart, accueil">
+      <img src="/img/logo.png" alt="Asmaart" width="470" height="184">
     </a>
-
-    <!--        <h3 class="text-2xl font-medium">ASMAART.</h3>-->
-  </div>
-
-  <div class="flex lg:hidden my-auto">
-    <button class="hamburger hamburger--collapse" type="button" onclick="toggleMenu()" id="menu-button">
-      <span class="hamburger-box">
-        <span class="hamburger-inner"></span>
-      </span>
+    <nav class="nav__links" aria-label="Navigation principale">
+      <a href="index.html" <%- page === 'index' ? 'aria-current="page"' : '' %>>Accueil</a>
+      <a href="custom.html" <%- page === 'custom' ? 'aria-current="page"' : '' %>>Peinture personnalisée</a>
+      <a href="bio.html" <%- page === 'bio' ? 'aria-current="page"' : '' %>>Biographie</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav__right">
+    <div class="nav__social">
+      <a href="https://www.instagram.com/asmaart/" aria-label="Instagram"><%- include('icon', {name: 'instagram'}) %></a>
+      <a href="mailto:asmaart.peintre@gmail.com" aria-label="Email"><%- include('icon', {name: 'mail'}) %></a>
+    </div>
+    <button class="nav__cart" type="button" data-cart-open aria-label="Ouvrir le panier"><%- include('icon', {name: 'bag'}) %><span class="nav__count" data-cart-count hidden>0</span></button>
+    <button class="nav__toggle" type="button" id="menu-button" aria-expanded="false" aria-controls="menu-container" onclick="toggleMenu()">
+      <span>Menu</span><i aria-hidden="true"></i>
     </button>
-
-  </div>
-  <div class="w-full lg:hidden"></div>
-  <div id="menu-container" class="hidden fixed w-full lg:static h-full top-[72px] right-0 px-12 lg:block lg:bg-transparent lg:w-auto lg:p-0 animate__animated animate__faster">
-    <div id="menu" class="flex lg:flex my-auto mx-auto lg:mx-0 h-screen lg:h-auto flex-col lg:flex-row justify-evenly">
-      <a class="p-0"></a>
-      <a href="index.html">Accueil</a>
-      <a href="gallery.html">Galerie</a>
-      <a href="custom.html">Peinture personnalisée</a>
-      <a href="bio.html">Biographie</a>
-      <a href="#contact" onclick="toggleMenu()">Contact</a>
-      <a class="p-0"></a>
-      <div class="flex justify-between pt-2 text-4xl lg:text-2xl">
-        <a href="https://www.instagram.com/asmaart/"><i class="fa-brands fa-instagram lg:ml-8"></i></a>
-        <a href="mailto:asmaart.peintre@gmail.com"><i class="fa-regular fa-envelope lg:ml-8"></i></a>
-      </div>
-      <a class="p-0"></a>
     </div>
   </div>
-</nav>
+</header>
+<div id="menu-container" class="menu">
+    <nav aria-label="Menu mobile">
+      <a href="index.html" <%- page === 'index' ? 'aria-current="page"' : '' %>>Accueil</a>
+      <a href="custom.html" <%- page === 'custom' ? 'aria-current="page"' : '' %>>Peinture personnalisée</a>
+      <a href="bio.html" <%- page === 'bio' ? 'aria-current="page"' : '' %>>Biographie</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="menu__social">
+      <a href="https://www.instagram.com/asmaart/"><%- include('icon', {name: 'instagram'}) %> Instagram</a>
+      <a href="mailto:asmaart.peintre@gmail.com"><%- include('icon', {name: 'mail'}) %> Email</a>
+    </div>
+</div>

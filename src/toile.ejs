@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr" data-type="product" data-motion>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= item.name %> - Toile et réplique - Asmaart</title>
+    <meta name="description" content="<%= item.name %> : peinture acrylique originale d'Asmaart, disponible aussi en réplique peinte à la main en plusieurs formats.">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="French">
+    <meta name="author" content="Asmaart">
+    <meta property="og:title" content="<%= item.name %> - Asmaart">
+    <meta property="og:description" content="Peinture acrylique originale et répliques en plusieurs formats.">
+    <meta property="og:image" content="<%= big(item.pictures[0]) %>">
+<%- include('head') %>
+</head>
+<body>
+<%- include('navigation', {page: 'toile'}) %>
+<%
+  const cmLabel = item.cm ? `${item.cm.short} x ${item.cm.long} cm` : String(item.size).replace(/"/g, '');
+  const d = dims(item.pictures[0]);
+  const landscape = d.w >= d.h;
+  const money = (n) => n.toLocaleString('fr-FR') + ' €';
+  const options = [
+    { id: 'original', kind: 'Original', size: cmLabel, label: 'Œuvre originale', short: item.cm && item.cm.short, long: item.cm && item.cm.long, price: item.price || null, sold: !item.available },
+    ...repliques_formats.map(f => ({ id: f.id, kind: 'Réplique', size: f.size, label: f.label, short: f.short || null, long: f.long || null, price: f.price || null, sold: false }))
+  ];
+  const label = (o) => o.sold ? 'Vendu' : (o.price ? money(o.price) : (o.id === 'original' ? 'Prix sur demande' : 'Sur devis'));
+  const first = options.find(o => !o.sold);
+  const product = { slug: item.slug, name: item.name, image: big(item.pictures[0]), landscape, options };
+  const others = paints.filter(p => p.slug !== item.slug);
+  const idx = paints.findIndex(p => p.slug === item.slug);
+  const next = [1, 2, 3].map(k => paints[(idx + k) % paints.length]);
+  const lines = item.description.trim().split('\n');
+%>
+<main id="main">
+    <section class="pdp" aria-labelledby="pdp-h">
+        <div class="wrap grid12 pdp__grid">
+            <a class="pdp__back" href="index.html#parcours">Toutes les toiles</a>
+            <div class="pdp__gallery">
+                <div class="pdp__track reveal" style="--ar: <%= (d.w / d.h).toFixed(4) %>" tabindex="0" role="region" aria-roledescription="carrousel" aria-label="Photos de <%= item.name %>">
+                    <% item.pictures.forEach(function(pic_, k) { %>
+                    <div class="pdp__slide" aria-label="Photo <%= k + 1 %>"><%- pic(pic_, { alt: item.name, sizes: '(min-width: 900px) 52vw, 92vw', lazy: k > 0 }) %></div>
+                    <% }) %>
+                    <div class="pdp__slide pdp__slide--room" aria-label="Se projeter, à l'échelle">
+                        <div class="room__formats" role="group" aria-label="Format de la toile">
+                            <span class="room__formats-label">Format</span>
+                            <% options.filter(o => o.short).forEach(function(o) { %><button type="button" data-room-format="<%= o.id %>" aria-pressed="<%= o === first %>"><%= o.id === 'original' ? 'Original ' : '' %><%= o.size %></button><% }) %>
+                        </div>
+                        <div class="room__stage" data-room-stage style="--w: <%= landscape ? first.long : first.short %>; --h: <%= landscape ? first.short : first.long %>">
+                            <img class="room__bg" src="/img/rooms/salon.webp" alt="" width="1600" height="2143" loading="lazy">
+                            <div class="room__art"><%- pic(item.pictures[0], { alt: item.name + ' accrochée au mur', sizes: '(min-width: 900px) 30vw, 60vw', lazy: false }) %></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="pdp__thumbs" role="group" aria-label="Choisir une vue">
+                    <% item.pictures.forEach(function(pic_, k) { %><button type="button" aria-label="Photo <%= k + 1 %> sur <%= item.pictures.length + 1 %>" aria-pressed="<%= k === 0 %>"><%- pic(pic_, { alt: '', sizes: '88px' }) %></button><% }) %>
+                    <button type="button" class="pdp__thumb--room" aria-label="Se projeter, à l'échelle" aria-pressed="false"><img src="/img/rooms/salon.webp" alt="" width="88" height="88" loading="lazy"><span>Se projeter</span></button>
+                </div>
+            </div>
+            <div class="pdp__info" data-product='<%- JSON.stringify(product).replace(/'/g, "&#39;") %>'>
+                <p class="eyebrow">Peinture acrylique · <%= item.available ? 'Original disponible' : 'Original vendu' %></p>
+                <h1 id="pdp-h"><%= item.name %></h1>
+                <p class="pdp__price" data-price><%= label(first) %></p>
+                <fieldset class="picker">
+                    <legend class="eyebrow">Original</legend>
+                    <% options.slice(0, 1).forEach(function(o) { %>
+                    <label class="fmt fmt--wide<%= o.sold ? ' is-off' : '' %>">
+                        <input type="radio" name="option" value="<%= o.id %>"<%= o === first ? ' checked' : '' %><%= o.sold ? ' disabled' : '' %>>
+                        <span class="fmt__box"><b><%= o.size %></b><em><%= o.label %></em><i><%= label(o) %></i></span>
+                    </label>
+                    <% }) %>
+                    <legend class="eyebrow picker__sub">Réplique peinte à la main</legend>
+                    <% options.slice(1).forEach(function(o) { %>
+                    <label class="fmt">
+                        <input type="radio" name="option" value="<%= o.id %>"<%= o === first ? ' checked' : '' %>>
+                        <span class="fmt__box"><b><%= o.size %></b><em><%= o.label %></em><i><%= label(o) %></i></span>
+                    </label>
+                    <% }) %>
+                </fieldset>
+                <div class="actions">
+                    <button type="button" class="btn btn--primary" data-add>Ajouter au panier</button>
+                    <button type="button" class="btn btn--secondary" data-order>Commander</button>
+                </div>
+                <p class="pdp__added" data-added role="status" hidden></p>
+                <div class="pdp__text">
+                    <p class="muted fine"><%= repliques_text %></p>
+                    <p class="pdp__desc"><%= lines.join('\n') %></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="more-h">
+        <div class="wrap">
+            <div class="section__head"><div><p class="eyebrow">À voir aussi</p><h2 id="more-h">Autres toiles</h2></div><a class="link" href="index.html#parcours">Retour aux toiles</a></div>
+            <div class="more">
+                <% next.forEach(function(r) { %>
+                <a class="more__item" href="toile-<%= r.slug %>.html">
+                    <span class="more__media m-zoom"><%- pic(r.pictures[0], { alt: r.name, sizes: '(min-width: 900px) 24vw, 46vw' }) %></span>
+                    <span class="more__name"><%= r.name %></span>
+                </a>
+                <% }) %>
+            </div>
+        </div>
+    </section>
+
+    <%- include('contact') %>
+</main>
+<%- include('footer') %>
+</body>
+</html>

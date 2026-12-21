@@ -1,133 +1,78 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-type="product" data-motion>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Artiste Peintre Autodidacte</title>
-    <link href="/dist/output.css" rel="stylesheet">
-    <link href="/dist/hamburgers.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat&family=Noto+Serif&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="node_modules/owl.carousel/dist/assets/owl.carousel.min.css" />
-    <link rel="stylesheet" href="node_modules/owl.carousel/dist/assets/owl.theme.default.min.css" />
     <meta name="title" content="Asmaart - Artiste Peintre Autodidacte">
     <meta name="description" content="Asmaart est le site d'une artiste peintre autodidacte passionnée, offrant une galerie complète de ses œuvres originales vibrantes et colorées.">
     <meta name="keywords" content="Artiste peintre autodidacte,Peintures vibrantes,Galerie d'art en ligne,Œuvres d'art originales,Techniques de peinture,Inspiration artistique,Couleurs vives,Aquarelles et huiles">
     <meta name="robots" content="index, follow">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="language" content="French">
     <meta name="author" content="Asmaart">
+    <meta property="og:title" content="Asmaart - Artiste Peintre Autodidacte">
+    <meta property="og:description" content="Peintures acryliques originales, reproductions et commandes personnalisées.">
+    <meta property="og:image" content="<%= big('/img/IMG_6544.jpeg') %>">
+<%- include('head') %>
 </head>
 <body>
-
-<%- include('navigation') %>
-
-<main class="relative text-white">
-    <div class="">
-        <img src="/img/logo.png" class="mx-auto w-3/5 md:w-1/2 max-w-lg p-4">
-        <div class="mx-auto w-3/5 md:w-1/2 max-w-lg border-b-2 border-b-black"></div>
-        <h1 class="text-lg md:text-2xl lg:text-4xl font-bold text-center pt-4 pb-8 px-2 uppercase font-light">
-             Artiste Peintre Autodidacte
-        </h1>
-    </div>
-
-
-    <div class="flex flex-col lg:flex-row lg:flex-row-reverse">
-        <div class="lg:w-1/2 animate__animated animate__zoomIn">
-            <img id="main-img" src="/img/profile.jpeg" class="px-24 pb-4 mx-auto lg:py-10 max-w-[23rem] lg:max-w-xl" style="border-radius: 50%">
-        </div>
-        <div id="bio" class="lg:w-1/2 text-center text-lg lg:text-2xl m-auto px-8 lg:pl-32 lg:pr-0">
-            <div>
-                <span class="text-balance italic"><%= bio %></span>
-                <br>
-                <span><%= bionext %></span>
+<!-- kind: product (original paintings). Monochrome white gallery; the artist statement sits in the hero. -->
+<%- include('navigation', {page: 'index'}) %>
+<% const scroll = paints.filter(p => p.available).slice(0, 8); %>
+<main id="main">
+    <section class="hero hero--home" data-enter aria-labelledby="hero-h">
+        <div class="wrap hero__stack">
+            <div class="hero__top">
+                <h1 id="hero-h">Artiste Peintre Autodidacte</h1>
+                <a class="hero__art" data-enter-media href="bio.html" aria-label="Asma, artiste peintre, voir la biographie">
+                    <span class="hero__work"><%- pic('/img/profile.jpeg', { alt: 'Asma, artiste peintre', sizes: '240px', lazy: false }) %></span>
+                </a>
+            </div>
+            <div class="hero__text">
+                <p class="eyebrow">Asmaart · Acrylique sur toile</p>
+                <blockquote class="hero__quote"><p><%= bio.replace(/[«»]/g, '').trim() %></p></blockquote>
+            </div>
+            <div class="hero__foot">
+                <a class="explore" href="#parcours" aria-label="Découvrir les toiles"><span class="explore__label">Entrez dans mon univers</span><span class="explore__ring" aria-hidden="true"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg></span></a>
             </div>
         </div>
-    </div>
+    </section>
 
-    <div class="mt-12">
-        <h2 class="text-lg md:text-2xl lg:text-4xl font-bold text-center pt-8 pb-4 px-2 uppercase font-light">
-            DERNIÈRES NOUVEAUTÉS
-        </h2>
-        <div class="px-4">
-            <div id="new-carousel" class="owl-carousel owl-theme lg:!hidden">
-                <% paints.filter(p => p.available).slice(0, 4).forEach(function(paint) { %>
-                    <a href="gallery.html#paint-<%= paint.name.toLowerCase().replace(/\s+/g, '-') %>" class="px-2 block">
-                        <img class="rounded-lg shadow-sm" src="<%= paint.pictures[0] %>" alt="<%= paint.name %>">
-                        <div class="text-center mt-2 text-black">
-                            <p class="font-semibold text-sm uppercase"><%= paint.name %></p>
-                            <p class="text-xs text-gray-500"><%= paint.price %>€</p>
-                        </div>
-                    </a>
-                <% }) %>
-            </div>
-
-            <div class="hidden lg:flex justify-between gap-4">
-                <% paints.filter(p => p.available).slice(0, 4).forEach(function(paint) { %>
-                    <a href="gallery.html#paint-<%= paint.name.toLowerCase().replace(/\s+/g, '-') %>" class="flex-1 group block">
-                        <div class="overflow-hidden rounded-lg shadow-md">
-                            <img class="w-auto max-h-[75vh] object-cover transition-transform duration-500 group-hover:scale-110"
-                                 src="<%= paint.pictures[0] %>"
-                                 alt="<%= paint.name %>">
-                        </div>
-                        <div class="text-center mt-3 text-black">
-                            <h3 class="font-bold text-lg uppercase tracking-wider"><%= paint.name %></h3>
-                            <p class="text-gray-600"><%= paint.price %>€</p>
-                        </div>
-                    </a>
-                <% }) %>
-            </div>
-        </div>
-    </div>
-
-    <div class="">
-        <h2 class="text-lg md:text-2xl lg:text-4xl font-bold text-center pt-8 pb-4 px-2 uppercase font-light">
-            Reproductions
-        </h2>
-        <p class="text-center text-lg lg:text-xl px-8 lg:px-64 pb-2"><%= reproductions_text %></p>
-        <ul class="flex flex-wrap justify-center gap-3 px-8 pt-2 pb-4 text-black">
-            <% reproductions_formats.forEach(function(f) { %>
-                <li class="px-4 py-2 rounded-full text-center" style="background-color: rgba(205, 172, 140, 0.9);">
-                    <span class="font-semibold"><%= f.size %></span>
-                    <span class="block text-xs uppercase"><%= f.label %></span>
-                </li>
-            <% }) %>
-        </ul>
-        <div id="main-carousel-container" class="pt-4">
-                <div id="main-carousel" class="owl-carousel owl-theme py-4">
-                    <% reproductions.forEach(function(r) { %>
-                        <div>
-                            <img class=" object-cover !w-auto" src="<%= r.image %>">
-                            <div class="text-center mt-2 text-black">
-                                <p class="text-sm uppercase text-gray-500">REPRODUCTION</p>
-                                <p class="font-semibold text-sm uppercase"><%= r.name %></p>
-                                <p class="text-sm text-gray-500">à partir de <%= r.price %>€</p>
-                            </div>
-                        </div>
-                    <% }) %>
+    <section class="rws" id="parcours" aria-label="Les toiles" data-rws>
+        <% scroll.forEach(function(paint, i) { %>
+        <article class="rw" data-rw>
+            <div class="rw__stage">
+                <a class="rw__img" href="toile-<%= paint.slug %>.html" aria-label="<%= paint.name %>, voir la toile"><%- pic(paint.pictures[0], { alt: paint.name, sizes: '90vw', lazy: i > 0 }) %></a>
+                <div class="rw__meta">
+                    <h3 class="rw__name"><%= paint.name %></h3>
+                    <div class="rw__actions">
+                        <a class="cta" href="toile-<%= paint.slug %>.html"><span>Voir la toile</span><i aria-hidden="true"></i></a>
+                        <a class="cta cta--alt" href="toile-<%= paint.slug %>.html?option=replique"><span>Réplique</span><i aria-hidden="true"></i></a>
+                    </div>
                 </div>
+            </div>
+        </article>
+        <% }) %>
+    </section>
+
+    <section class="section section--repro" aria-labelledby="repro-h">
+        <div class="wrap grid12 repro-grid">
+            <div class="repro-intro">
+                <p class="eyebrow">Original ou réplique</p>
+                <h2 id="repro-h">Chaque toile, deux façons de l'avoir</h2>
+                <p><%= repliques_text %></p>
+                <p class="muted">Ouvrez une toile pour choisir l'original, quand il est disponible, ou sa réplique dans le format qui vous convient.</p>
+            </div>
+            <ul class="formats" aria-label="Formats des répliques">
+                <% repliques_formats.forEach(function(f) { %>
+                <li><b><%= f.size %></b><span><%= f.label %></span></li>
+                <% }) %>
+            </ul>
         </div>
-    </div>
-
-
-    <div class="mt-10">
-        <h2 class="text-lg md:text-2xl lg:text-4xl font-bold text-center pt-4 pb-8 px-2 uppercase font-light" id="contact">
-            CONTACT
-        </h2>
-        <p class="p-4 lg:px-32 text-center font-bold contact text-md lg:text-xl">
-            <%= contact %>
-        </p>
-    </div>
-
+    </section>
 
     <%- include('contact') %>
-
 </main>
-
-<script src="https://kit.fontawesome.com/e04d7c62a8.js" crossorigin="anonymous"></script>
-<script src="/node_modules/jquery/dist/jquery.js"></script>
-<script src="/node_modules/owl.carousel/dist/owl.carousel.min.js"></script>
-<script src="../script.js"></script>
+<%- include('footer') %>
 </body>
 </html>

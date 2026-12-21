@@ -1,67 +1,52 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-type="product" data-motion>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Biographie - Asmaart | Artiste Peintre Autodidacte</title>
-    <link href="/dist/output.css" rel="stylesheet">
-    <link href="/dist/hamburgers.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat&family=Noto+Serif&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="node_modules/owl.carousel/dist/assets/owl.carousel.min.css" />
-    <link rel="stylesheet" href="node_modules/owl.carousel/dist/assets/owl.theme.default.min.css" />
     <meta name="title" content="Biographie - Asmaart | Artiste Peintre Autodidacte">
     <meta name="description" content="Découvrez l'histoire d'Asma, artiste peintre autodidacte marocaine née en 1997, qui explore la matière, les textures et les symboles à travers ses œuvres acryliques.">
     <meta name="keywords" content="Asmaart biographie,Artiste autodidacte,Peintre marocaine,Art contemporain,Peinture acrylique,Textures et reliefs">
     <meta name="robots" content="index, follow">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="language" content="French">
     <meta name="author" content="Asmaart">
+    <meta property="og:title" content="Biographie - Asmaart">
+    <meta property="og:description" content="Asma, artiste peintre autodidacte marocaine née en 1997.">
+    <meta property="og:image" content="<%= big(biography_image) %>">
+<%- include('head') %>
 </head>
 <body>
-
-<%- include('navigation') %>
-
-<main class="relative text-white">
-    <div class="">
-        <h1 class="text-lg md:text-2xl lg:text-4xl font-bold text-center p-4 lg:px-32 uppercase font-light">
-            BIOGRAPHIE
-        </h1>
-
-        <div id="" class="pt-4">
-            <img class=" object-cover max-h-[75vh] mx-auto" src="<%= biography_image %>">
-        </div>
-
-        <!-- Section biographie principale -->
-        <div class="lg:w-3/4 xl:w-2/3 m-auto pt-4 lg:px-32 animate__animated animate__fadeIn animate__slower">
-            <div class="text-lg lg:text-xl leading-relaxed">
-                <% biography.split('\n\n').forEach(function(paragraph) { %>
-                    <% if (paragraph.trim()) { %>
-                        <p class="text-justify md:text-center p-4"><%= paragraph %></p>
-                    <% } %>
-                <% }) %>
+<!-- moment: picture-develops (film) on the biography's painting. -->
+<%- include('navigation', {page: 'bio'}) %>
+<% const paras = biography.split('\n\n').map(p => p.trim()).filter(Boolean); %>
+<main id="main">
+    <section class="hero hero--title hero--long" data-enter aria-labelledby="hero-h">
+        <div class="wrap grid12 hero__grid">
+            <h1 id="hero-h">Biographie</h1>
+            <div class="hero__aside">
+                <p class="lead">Asma · née en 1997 · peint depuis 2021</p>
+                <p class="eyebrow">Acrylique, matière et reliefs</p>
             </div>
         </div>
+    </section>
 
-
-    <!-- Section contact -->
-    <div class="mt-10">
-        <h2 class="text-lg md:text-2xl lg:text-4xl font-bold text-center pt-4 pb-8 px-2 uppercase font-light" id="contact">
-            CONTACT
-        </h2>
-        <p class="p-4 lg:px-32 text-center font-bold contact text-lg lg:text-xl">
-            <%= contact %>
-        </p>
-    </div>
+    <section class="section" style="padding-top: 0" aria-label="Histoire de l'artiste">
+        <div class="wrap grid12 bio">
+            <figure class="bio__figure develop" data-moment="picture-develops"><%- pic(biography_image, { alt: 'Asma, artiste peintre', sizes: '(min-width: 900px) 40vw, 92vw', lazy: false }) %></figure>
+            <div class="bio__text">
+                <% paras.forEach(function(paragraph) { %>
+                <p><%= paragraph %></p>
+                <% }) %>
+                <div class="cta-row">
+                    <a class="cta" href="index.html#parcours"><span>Découvrir les toiles</span><i aria-hidden="true"></i></a>
+                    <a class="cta cta--alt" href="#contact"><span>Me contacter</span><i aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <%- include('contact') %>
-
 </main>
-
-<script src="https://kit.fontawesome.com/e04d7c62a8.js" crossorigin="anonymous"></script>
-<script src="/node_modules/jquery/dist/jquery.js"></script>
-<script src="/node_modules/owl.carousel/dist/owl.carousel.min.js"></script>
-<script src="../script.js"></script>
+<%- include('footer') %>
 </body>
 </html>

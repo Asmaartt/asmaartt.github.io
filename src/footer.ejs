@@ -1,0 +1,31 @@
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <a class="footer__logo" href="index.html" aria-label="Asmaart, accueil"><img src="/img/logo.png" alt="Asmaart" width="470" height="184" loading="lazy"></a>
+      <ul>
+        <li><a href="custom.html">Peinture personnalisée</a></li>
+        <li><a href="bio.html">Biographie</a></li>
+        <li><a href="https://www.instagram.com/asmaart/">Instagram</a></li>
+      </ul>
+    </div>
+    <div class="footer__bottom">
+      <span>© Asmaart — Artiste peintre autodidacte</span>
+      <span>Acrylique sur toile, pièces uniques</span>
+    </div>
+  </div>
+</footer>
+<dialog class="cart" id="cart" aria-labelledby="cart-h">
+  <div class="cart__bar"><h2 id="cart-h">Votre panier</h2><button type="button" class="cart__close" data-cart-close aria-label="Fermer le panier">Fermer ✕</button></div>
+  <div class="cart__body">
+    <p class="cart__empty" data-cart-empty>Votre panier est vide. Choisissez une réplique et son format.</p>
+    <ul class="cart__lines" data-cart-lines></ul>
+  </div>
+  <div class="cart__foot" data-cart-foot hidden>
+    <p class="cart__total"><span>Total</span><b data-cart-total></b></p>
+    <p class="cart__note">Aucun paiement en ligne : votre demande est envoyée à l'artiste, qui confirme le prix et les délais avant toute commande.</p>
+    <button type="button" class="btn btn--primary" data-cart-send>Envoyer ma demande</button>
+  </div>
+</dialog>
+<script src="/script.js?v=<%= v %>"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module">if (document.querySelector('[data-moment]')) import('/assets/moments/moments.js');</script>

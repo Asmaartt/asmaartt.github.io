@@ -1,0 +1,26 @@
+# Une toile = un produit : l'original (gallery.yaml) et ses répliques en plusieurs formats (ci-dessous).
+# Les prix sont par format ; vide = « Sur devis ».
+repliques_text: Une reproduction est une réplique peinte à la main, à l'acrylique sur toile, d'une de mes œuvres originales déjà vendues. Même univers, mêmes textures et reliefs, disponible en plusieurs formats pour s'adapter à votre intérieur. Chaque pièce est unique, de légères variations avec l'original sont normales.
+repliques_formats:
+  - id: s
+    size: 30 x 40 cm
+    label: Petit format
+    short: 30
+    long: 40
+    price: 99
+  - id: m
+    size: 50 x 70 cm
+    label: Format moyen
+    short: 50
+    long: 70
+    price:
+  - id: l
+    size: 70 x 100 cm
+    label: Grand format
+    short: 70
+    long: 100
+    price:
+  - id: custom
+    size: Sur mesure
+    label: Me contacter
+    price:
