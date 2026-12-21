@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artiste Peintre Autodidacte</title>
+    <link href="/ancien/dist/output.css" rel="stylesheet">
+    <link href="/ancien/dist/hamburgers.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat&family=Noto+Serif&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="node_modules/owl.carousel/dist/assets/owl.carousel.min.css" />
+    <link rel="stylesheet" href="node_modules/owl.carousel/dist/assets/owl.theme.default.min.css" />
+    <meta name="title" content="Asmaart - Artiste Peintre Autodidacte">
+    <meta name="description" content="Asmaart est le site d'une artiste peintre autodidacte passionnée, offrant une galerie complète de ses œuvres originales vibrantes et colorées.">
+    <meta name="keywords" content="Artiste peintre autodidacte,Peintures vibrantes,Galerie d'art en ligne,Œuvres d'art originales,Techniques de peinture,Inspiration artistique,Couleurs vives,Aquarelles et huiles">
+    <meta name="robots" content="index, follow">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="language" content="French">
+    <meta name="author" content="Asmaart">
+</head>
+<body>
+
+<nav class="container flex flex-wrap justify-between lg:bg-transparent p-4 mx-auto max-w-full sticky top-0 lg:relative z-50">
+  <div>
+    <a href="index.html">
+      <img src="/ancien/img/logo.png" class="h-10">
+    </a>
+
+    <!--        <h3 class="text-2xl font-medium">ASMAART.</h3>-->
+  </div>
+
+  <div class="flex lg:hidden my-auto">
+    <button class="hamburger hamburger--collapse" type="button" onclick="toggleMenu()" id="menu-button">
+      <span class="hamburger-box">
+        <span class="hamburger-inner"></span>
+      </span>
+    </button>
+
+  </div>
+  <div class="w-full lg:hidden"></div>
+  <div id="menu-container" class="hidden fixed w-full lg:static h-full top-[72px] right-0 px-12 lg:block lg:bg-transparent lg:w-auto lg:p-0 animate__animated animate__faster">
+    <div id="menu" class="flex lg:flex my-auto mx-auto lg:mx-0 h-screen lg:h-auto flex-col lg:flex-row justify-evenly">
+      <a class="p-0"></a>
+      <a href="index.html">Accueil</a>
+      <a href="gallery.html">Galerie</a>
+      <a href="custom.html">Peinture personnalisée</a>
+      <a href="bio.html">Biographie</a>
+      <a href="#contact" onclick="toggleMenu()">Contact</a>
+      <a class="p-0"></a>
+      <div class="flex justify-between pt-2 text-4xl lg:text-2xl">
+        <a href="https://www.instagram.com/asmaart/"><i class="fa-brands fa-instagram lg:ml-8"></i></a>
+        <a href="mailto:asmaart.peintre@gmail.com"><i class="fa-regular fa-envelope lg:ml-8"></i></a>
+      </div>
+      <a class="p-0"></a>
+    </div>
+  </div>
+</nav>
+
+<main class="relative text-white">
+    <div class="">
+        <img src="/ancien/img/logo.png" class="mx-auto w-3/5 md:w-1/2 max-w-lg p-4">
+        <div class="mx-auto w-3/5 md:w-1/2 max-w-lg border-b-2 border-b-black"></div>
+        <h1 class="text-lg md:text-2xl lg:text-4xl font-bold text-center pt-4 pb-8 px-2 uppercase font-light">
+             Artiste Peintre Autodidacte
+        </h1>
+    </div>
+
+
+    <div class="flex flex-col lg:flex-row lg:flex-row-reverse">
+        <div class="lg:w-1/2 animate__animated animate__zoomIn">
+            <img id="main-img" src="/ancien/img/profile.jpeg" class="px-24 pb-4 mx-auto lg:py-10 max-w-[23rem] lg:max-w-xl" style="border-radius: 50%">
+        </div>
+        <div id="bio" class="lg:w-1/2 text-center text-lg lg:text-2xl m-auto px-8 lg:pl-32 lg:pr-0">
+            <div>
+                <span class="text-balance italic">« L’orient comme souffle, la matière comme language. »</span>
+                <br>
+                <span>Asmaart.</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-12">
+        <h2 class="text-lg md:text-2xl lg:text-4xl font-bold text-center pt-8 pb-4 px-2 uppercase font-light">
+            DERNIÈRES NOUVEAUTÉS
+        </h2>
+        <div class="px-4">
+            <div id="new-carousel" class="owl-carousel owl-theme lg:!hidden">
+                
+                    <a href="gallery.html#paint-apaisement" class="px-2 block">
+                        <img class="rounded-lg shadow-sm" src="/ancien/img/IMG_7199.png" alt="Apaisement">
+                        <div class="text-center mt-2 text-black">
+                            <p class="font-semibold text-sm uppercase">Apaisement</p>
+                            <p class="text-xs text-gray-500">2200€</p>
+                        </div>
+                    </a>
+                
+                    <a href="gallery.html#paint-intemporel" class="px-2 block">
+                        <img class="rounded-lg shadow-sm" src="/ancien/img/IMG_6544.jpeg" alt="Intemporel">
+                        <div class="text-center mt-2 text-black">
+                            <p class="font-semibold text-sm uppercase">Intemporel</p>
+                            <p class="text-xs text-gray-500">1200€</p>
+                        </div>
+                    </a>
+                
+                    <a href="gallery.html#paint-exoria" class="px-2 block">
+                        <img class="rounded-lg shadow-sm" src="/ancien/img/IMG_6546.jpeg" alt="Exoria">
+                        <div class="text-center mt-2 text-black">
+                            <p class="font-semibold text-sm uppercase">Exoria</p>
+                            <p class="text-xs text-gray-500">680€</p>
+                        </div>
+                    </a>
+                
+                    <a href="gallery.html#paint-désert-d’or" class="px-2 block">
+                        <img class="rounded-lg shadow-sm" src="/ancien/img/IMG_6545.jpeg" alt="Désert d’or">
+                        <div class="text-center mt-2 text-black">
+                            <p class="font-semibold text-sm uppercase">Désert d’or</p>
+                            <p class="text-xs text-gray-500">600€</p>
+                        </div>
+                    </a>
+                
+            </div>
+
+            <div class="hidden lg:flex justify-between gap-4">
+                
+                    <a href="gallery.html#paint-apaisement" class="flex-1 group block">
+                        <div class="overflow-hidden rounded-lg shadow-md">
+                            <img class="w-auto max-h-[75vh] object-cover transition-transform duration-500 group-hover:scale-110"
+                                 src="/ancien/img/IMG_7199.png"
+                                 alt="Apaisement">
+                        </div>
+                        <div class="text-center mt-3 text-black">
+                            <h3 class="font-bold text-lg uppercase tracking-wider">Apaisement</h3>
+                            <p class="text-gray-600">2200€</p>
+                        </div>
+                    </a>
+                
+                    <a href="gallery.html#paint-intemporel" class="flex-1 group block">
+                        <div class="overflow-hidden rounded-lg shadow-md">
+                            <img class="w-auto max-h-[75vh] object-cover transition-transform duration-500 group-hover:scale-110"
+                                 src="/ancien/img/IMG_6544.jpeg"
+                                 alt="Intemporel">
+                        </div>
+                        <div class="text-center mt-3 text-black">
+                            <h3 class="font-bold text-lg uppercase tracking-wider">Intemporel</h3>
+                            <p class="text-gray-600">1200€</p>
+                        </div>
+                    </a>
+                
+                    <a href="gallery.html#paint-exoria" class="flex-1 group block">
+                        <div class="overflow-hidden rounded-lg shadow-md">
+                            <img class="w-auto max-h-[75vh] object-cover transition-transform duration-500 group-hover:scale-110"
+                                 src="/ancien/img/IMG_6546.jpeg"
+                                 alt="Exoria">
+                        </div>
+                        <div class="text-center mt-3 text-black">
+                            <h3 class="font-bold text-lg uppercase tracking-wider">Exoria</h3>
+                            <p class="text-gray-600">680€</p>
+                        </div>
+                    </a>
+                
+                    <a href="gallery.html#paint-désert-d’or" class="flex-1 group block">
+                        <div class="overflow-hidden rounded-lg shadow-md">
+                            <img class="w-auto max-h-[75vh] object-cover transition-transform duration-500 group-hover:scale-110"
+                                 src="/ancien/img/IMG_6545.jpeg"
+                                 alt="Désert d’or">
+                        </div>
+                        <div class="text-center mt-3 text-black">
+                            <h3 class="font-bold text-lg uppercase tracking-wider">Désert d’or</h3>
+                            <p class="text-gray-600">600€</p>
+                        </div>
+                    </a>
+                
+            </div>
+        </div>
+    </div>
+
+    <div class="">
+        <h2 class="text-lg md:text-2xl lg:text-4xl font-bold text-center pt-8 pb-4 px-2 uppercase font-light">
+            Reproductions
+        </h2>
+        <p class="text-center text-lg lg:text-xl px-8 lg:px-64 pb-2">Une reproduction est une réplique peinte à la main, à l&#39;acrylique sur toile, d&#39;une de mes œuvres originales déjà vendues. Même univers, mêmes textures et reliefs, disponible en plusieurs formats pour s&#39;adapter à votre intérieur. Chaque pièce est unique, de légères variations avec l&#39;original sont normales.</p>
+        <ul class="flex flex-wrap justify-center gap-3 px-8 pt-2 pb-4 text-black">
+            
+                <li class="px-4 py-2 rounded-full text-center" style="background-color: rgba(205, 172, 140, 0.9);">
+                    <span class="font-semibold">30 x 40 cm</span>
+                    <span class="block text-xs uppercase">Petit format</span>
+                </li>
+            
+                <li class="px-4 py-2 rounded-full text-center" style="background-color: rgba(205, 172, 140, 0.9);">
+                    <span class="font-semibold">50 x 70 cm</span>
+                    <span class="block text-xs uppercase">Format moyen</span>
+                </li>
+            
+                <li class="px-4 py-2 rounded-full text-center" style="background-color: rgba(205, 172, 140, 0.9);">
+                    <span class="font-semibold">70 x 100 cm</span>
+                    <span class="block text-xs uppercase">Grand format</span>
+                </li>
+            
+                <li class="px-4 py-2 rounded-full text-center" style="background-color: rgba(205, 172, 140, 0.9);">
+                    <span class="font-semibold">Sur mesure</span>
+                    <span class="block text-xs uppercase">Me contacter</span>
+                </li>
+            
+        </ul>
+        <div id="main-carousel-container" class="pt-4">
+                <div id="main-carousel" class="owl-carousel owl-theme py-4">
+                    
+                        <div>
+                            <img class=" object-cover !w-auto" src="/ancien/img/IMG_6546.jpeg">
+                            <div class="text-center mt-2 text-black">
+                                <p class="text-sm uppercase text-gray-500">REPRODUCTION</p>
+                                <p class="font-semibold text-sm uppercase">Réplique sur toile</p>
+                                <p class="text-sm text-gray-500">à partir de 99€</p>
+                            </div>
+                        </div>
+                    
+                        <div>
+                            <img class=" object-cover !w-auto" src="/ancien/img/IMG_6545.jpeg">
+                            <div class="text-center mt-2 text-black">
+                                <p class="text-sm uppercase text-gray-500">REPRODUCTION</p>
+                                <p class="font-semibold text-sm uppercase">Réplique sur toile</p>
+                                <p class="text-sm text-gray-500">à partir de 99€</p>
+                            </div>
+                        </div>
+                    
+                        <div>
+                            <img class=" object-cover !w-auto" src="/ancien/img/IMG_6544.jpeg">
+                            <div class="text-center mt-2 text-black">
+                                <p class="text-sm uppercase text-gray-500">REPRODUCTION</p>
+                                <p class="font-semibold text-sm uppercase">Réplique sur toile</p>
+                                <p class="text-sm text-gray-500">à partir de 99€</p>
+                            </div>
+                        </div>
+                    
+                        <div>
+                            <img class=" object-cover !w-auto" src="/ancien/img/IMG_6543.jpeg">
+                            <div class="text-center mt-2 text-black">
+                                <p class="text-sm uppercase text-gray-500">REPRODUCTION</p>
+                                <p class="font-semibold text-sm uppercase">Réplique sur toile</p>
+                                <p class="text-sm text-gray-500">à partir de 99€</p>
+                            </div>
+                        </div>
+                    
+                </div>
+        </div>
+    </div>
+
+
+    <div class="mt-10">
+        <h2 class="text-lg md:text-2xl lg:text-4xl font-bold text-center pt-4 pb-8 px-2 uppercase font-light" id="contact">
+            CONTACT
+        </h2>
+        <p class="p-4 lg:px-32 text-center font-bold contact text-md lg:text-xl">
+            Une idée, une commande ou simplement l’envie d’échanger ? N’hésitez pas a nous écrire via le formulaire ci-dessous. Merci pour votre visite sur notre site.
+        </p>
+    </div>
+
+
+    <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="p-4 lg:px-32 lg:pb-10">
+    <input type="hidden" name="access_key" value="04674b6d-d4e5-4c07-b44b-fcea80a58e3b">
+    <div class="flex flex-wrap mb-6">
+        <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
+            <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="name">
+                Nom
+            </label>
+            <input class="appearance-none block w-full text-gray-700 border border-gray-200 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white" id="name" name="name" type="text" required>
+        </div>
+        <div class="w-full md:w-1/2 px-3">
+            <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="email">
+                Email
+            </label>
+            <input class="appearance-none block w-full text-gray-700 border border-gray-200 rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="email" name="_replyto" type="email" required>
+        </div>
+    </div>
+    <input type="hidden" name="redirect" value="https://web3forms.com/success">
+    <div class="mb-6">
+        <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="message">
+            Message
+        </label>
+        <textarea class="appearance-none block w-full text-gray-700 border border-gray-200 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="message" name="message" rows="6" required></textarea>
+    </div>
+    <div class="flex justify-center">
+        <button id="contact-button" class="py-2 px-4 rounded focus:outline-none focus:shadow-outline" type="submit">
+            Envoyer
+        </button>
+    </div>
+</form>
+
+
+</main>
+
+<script src="https://kit.fontawesome.com/e04d7c62a8.js" crossorigin="anonymous"></script>
+<script src="/ancien/node_modules/jquery/dist/jquery.js"></script>
+<script src="/ancien/node_modules/owl.carousel/dist/owl.carousel.min.js"></script>
+<script src="/ancien/script.js"></script>
+</body>
+</html>

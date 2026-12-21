@@ -1,145 +1,275 @@
-function toggleMenu() {
-    const isActive = document.getElementById("menu-button").classList.toggle("is-active")
-    const menu = document.getElementById("menu-container");
+// Asmaart: menu, navigation bar, painting reveals and a slight parallax inside each painting's frame.
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (isActive) {
-        menu.classList.remove("animate__bounceOut");
-        menu.classList.add("animate__flipInY");
-    } else {
-        menu.classList.remove("animate__flipInY");
-        menu.classList.add("animate__bounceOut");
-    }
-
-    if (menu.classList.contains("hidden")) {
-        // Show the menu with animation
-        document.body.style.overflow = 'hidden';
-        menu.classList.remove("hidden");
-    } else {
-        // Hide the menu with animation
-        document.body.style.overflow = 'auto';
-    }
+function toggleMenu(force) {
+    const button = document.getElementById('menu-button');
+    const menu = document.getElementById('menu-container');
+    if (!button || !menu) return;
+    const open = typeof force === 'boolean' ? force : button.getAttribute('aria-expanded') !== 'true';
+    if (open === menu.classList.contains('is-open')) return;
+    button.setAttribute('aria-expanded', String(open));
+    button.querySelector('span').textContent = open ? 'Fermer' : 'Menu';
+    menu.classList.toggle('is-open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) document.getElementById('nav')?.classList.remove('is-hidden');
+    else button.focus({ preventScroll: true });
 }
+document.querySelectorAll('#menu-container a').forEach((a) => a.addEventListener('click', () => toggleMenu(false)));
+window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) toggleMenu(false); });
 
-// function isElementAboveMiddle(rect) {
-//     // Calculate the vertical position of the middle of the viewport
-//     var viewportHeight = window.screen.availHeight;
-//     var viewportMiddleY = viewportHeight / 2;
-//
-//     // Check if the top of the element is above the middle of the viewport
-//     if (rect.top > viewportMiddleY) {
-//         return true; // The top of the element is above the middle of the viewport
-//     } else {
-//         return false; // The top of the element is below the middle of the viewport or in the middle of the viewport
-//     }
-// }
-
-function animate(entries, observer) {
-    entries.forEach((entry) => {
-        // When the element enters the viewport
-        if (entry.isIntersecting) {
-            const target = entry.target;
-
-            // 1. Remove "invisible" (Tailwind class) so the element is rendered
-            target.classList.remove("invisible");
-
-            // 2. Remove "notransition" to allow the Animate.css classes to fire
-            target.classList.remove("notransition");
-
-            // 3. Stop observing this specific element to save performance
-            observer.unobserve(target);
-
-            // Note: We don't need to manually check for 'carousel' here anymore
-            // because OwlCarousel is already initialized in $(document).ready()
-        }
-    });
-}
-// Configuration for the observer
-const observerOptions = {
-    root: null, // Use the viewport as the container
-    rootMargin: '0px',
-    threshold: 0.15 // Trigger when 15% of the element is visible
-};
-
-// Initialize the observer
-const observer = new IntersectionObserver(animate, observerOptions);
-
-$(document).ready(function(){
-    $('#main-carousel').owlCarousel({
-        loop:true,
-        autoplay:true,
-        autoplayTimeout:5000,
-        autoplayHoverPause:false,
-        center: true,
-        dots:false,
-        margin: 0,
-        singleItem: true,
-        responsiveClass: true,
-        responsive : {
-            0: {
-                items: 2
-            },
-            768: {
-                items:3
-            },
-            1500: {
-                items: 4
-            }
-        }
-    });
-
-    $(".gallery-carousel").owlCarousel({
-        singleItem: true,
-        loop: true,
-        center: true,
-        items: 1,
-        dots: true,
-        lazyLoad: true,
-        //lazyLoadEager: 2,
-    });
-
-    $("#new-carousel").owlCarousel({
-        stagePadding: 25,
-        singleItem: true,
-        center:true,
-        loop:true,
-        items: 1,
-        dots: true,
-        autoHeight:true,
-    });
-
-    document.querySelectorAll(".animate__animated").forEach((el) => {
-        // Ensure they have the 'notransition' class before observing
-        // to prevent them from "flashing" before they are scrolled into view.
-        el.classList.add("notransition");
-        observer.observe(el);
-    });
-
-    // If there is a hash in the URL (e.g., #paint-cosmos)
-    if (window.location.hash) {
-        // 1. Decode the hash (handles %C3%A9 -> é)
-        const targetId = decodeURIComponent(window.location.hash.substring(1));
-        const targetElement = document.getElementById(targetId);
-
-        if (targetElement) {
-            // 2. Kill the observer logic immediately for this item
-            observer.unobserve(targetElement);
-
-            // 3. Force visibility (remove ALL animation hurdles)
-            targetElement.classList.remove("invisible", "notransition");
-            targetElement.style.visibility = "visible"; // Backup for Tailwind invisible
-            targetElement.style.opacity = "1";         // Backup for animate.css starting state
-
-            // 4. Scroll with a slight delay to allow the DOM to "settle"
-            setTimeout(() => {
-                const yOffset = -80; // Adjust this based on your header height
-                const y = targetElement.getBoundingClientRect().top + window.pageYOffset + yOffset;
-
-                window.scrollTo({top: y, behavior: 'smooth'});
-            }, 500);
-        }
-    }
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') toggleMenu(false);
 });
 
+// in-page links glide (CSS smooth scrolling would also delay keyboard focus)
+document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.classList.contains('skip') || a.getAttribute('href').length < 2) return;
+    const t = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    history.replaceState(null, '', a.getAttribute('href'));
+});
 
+// the bar: clear over the hero, frosted once the page moves, tucked away while reading down
+(function navBar() {
+    const nav = document.getElementById('nav');
+    if (!nav) return;
+    let last = window.scrollY;
+    const update = () => {
+        const y = window.scrollY;
+        nav.classList.toggle('is-scrolled', y > 24);
+        const menuOpen = document.getElementById('menu-container')?.classList.contains('is-open');
+        nav.classList.toggle('is-hidden', !menuOpen && y > 400 && y > last + 4);
+        if (y < last - 4) nav.classList.remove('is-hidden');
+        last = y;
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+})();
 
+// each painting is unveiled once, from its foot, as it comes on screen
+(function reveals() {
+    const els = [...document.querySelectorAll('.reveal')];
+    if (!els.length) return;
+    if (reduced) { els.forEach((el) => el.classList.add('is-in')); return; }
+    let pending = els, ticking = false;
+    const check = () => {
+        ticking = false;
+        const line = window.innerHeight * 0.92;
+        pending = pending.filter((el) => {
+            const r = el.getBoundingClientRect();
+            if (r.top < line) { el.classList.add('is-in'); return false; }
+            return true;
+        });
+        if (!pending.length) window.removeEventListener('scroll', ask);
+    };
+    const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } };
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    check();
+})();
 
+// a slight drift of the painting inside its own frame (never the text), pointer screens only
+(function parallax() {
+    if (reduced || !window.matchMedia('(min-width: 900px) and (pointer: fine)').matches) return;
+    const frames = [...document.querySelectorAll('[data-parallax]')];
+    if (!frames.length) return;
+    let ticking = false;
+    const run = () => {
+        ticking = false;
+        const vh = window.innerHeight;
+        frames.forEach((f) => {
+            const r = f.getBoundingClientRect();
+            if (r.bottom < -100 || r.top > vh + 100) return;
+            const t = (r.top + r.height / 2 - vh / 2) / vh;   // -1..1 around the middle of the screen
+            const img = f.querySelector('img');
+            if (img) img.style.translate = `0 ${(t * -3).toFixed(2)}%`;
+        });
+    };
+    const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } };
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    run();
+})();
+
+// ---------------------------------------------------------------------------------------------
+// Répliques: format picker, room preview at real scale, and a cart kept in the browser.
+// No payment: the cart turns into a request sent through the contact form.
+const CART_KEY = 'asmaart-cart';
+const euro = (n) => `${n.toLocaleString('fr-FR')} €`;
+const readCart = () => { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; } };
+const writeCart = (lines) => { try { localStorage.setItem(CART_KEY, JSON.stringify(lines)); } catch { /* storage refused: the cart lasts for this page only */ } renderCart(lines); };
+
+function renderCart(lines = readCart()) {
+    document.querySelectorAll('[data-cart-count]').forEach((c) => { c.textContent = lines.length; c.hidden = !lines.length; });
+    document.querySelectorAll('[data-cart-open]').forEach((b) => b.setAttribute('aria-label', lines.length ? `Ouvrir le panier, ${lines.length} article${lines.length > 1 ? 's' : ''}` : 'Ouvrir le panier'));
+    const list = document.querySelector('[data-cart-lines]');
+    if (!list) return;
+    list.replaceChildren();
+    lines.forEach((l, i) => {
+        const li = document.createElement('li');
+        li.className = 'cart__line';
+        const img = document.createElement('img');
+        img.src = l.image; img.alt = ''; img.width = 64; img.height = 80;
+        const text = document.createElement('div');
+        const name = document.createElement('b');
+        name.textContent = l.name;
+        const meta = document.createElement('span');
+        meta.textContent = `${l.kind || 'Réplique'} ${l.size} · ${l.price ? euro(l.price) : 'Sur devis'}`;
+        text.append(name, meta);
+        const rm = document.createElement('button');
+        rm.type = 'button'; rm.className = 'cart__remove'; rm.textContent = 'Retirer';
+        rm.setAttribute('aria-label', `Retirer ${l.name}, ${l.size}`);
+        rm.addEventListener('click', () => writeCart(readCart().filter((_, k) => k !== i)));
+        li.append(img, text, rm);
+        list.append(li);
+    });
+    document.querySelector('[data-cart-empty]').hidden = lines.length > 0;
+    document.querySelector('[data-cart-foot]').hidden = lines.length === 0;
+    const known = lines.filter((l) => l.price), quotes = lines.length - known.length;
+    const sum = known.reduce((t, l) => t + l.price, 0);
+    document.querySelector('[data-cart-total]').textContent = known.length ? `${euro(sum)}${quotes ? ` + ${quotes} sur devis` : ''}` : 'Sur devis';
+}
+
+(function cart() {
+    const dlg = document.getElementById('cart');
+    if (!dlg) return;
+    const open = () => { renderCart(); if (!dlg.open) { dlg.showModal(); document.body.style.overflow = 'hidden'; } };
+    document.querySelectorAll('[data-cart-open]').forEach((b) => b.addEventListener('click', open));
+    dlg.querySelector('[data-cart-close]').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => { document.body.style.overflow = ''; });
+    dlg.querySelector('[data-cart-send]').addEventListener('click', () => {
+        const lines = readCart();
+        if (!lines.length) return;
+        const rows = lines.map((l) => `- ${l.name}, ${l.kind === 'Original' ? 'œuvre originale' : 'réplique sur toile'}, ${l.size}${l.price ? ` (${euro(l.price)})` : ' (sur devis)'}`);
+        const field = document.getElementById('message');
+        if (field) {
+            field.value = `Bonjour, je souhaite commander :\n${rows.join('\n')}\n\nMerci de me confirmer le prix et les délais.`;
+            dlg.close();
+            document.getElementById('contact')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+            setTimeout(() => field.focus({ preventScroll: true }), 600);
+        }
+    });
+    window.__openCart = open;
+    renderCart();
+})();
+
+(function product() {
+    const info = document.querySelector('[data-product]');
+    if (!info) return;
+    const p = JSON.parse(info.dataset.product);
+    const radios = [...info.querySelectorAll('input[name="option"]')];
+    const price = info.querySelector('[data-price]');
+    const stage = document.querySelector('[data-room-stage]');
+    const roomButtons = [...document.querySelectorAll('[data-room-format]')];
+    const find = (id) => p.options.find((o) => o.id === id);
+    const current = () => find(radios.find((r) => r.checked).value);
+    const priceText = (o) => (o.price ? euro(o.price) : (o.id === 'original' ? 'Prix sur demande' : 'Sur devis'));
+    const set = (id) => {
+        const o = find(id);
+        if (o.sold) return;
+        radios.forEach((r) => { r.checked = r.value === id; });
+        price.textContent = priceText(o);
+        if (o.short && stage) {
+            stage.style.setProperty('--w', p.landscape ? o.long : o.short);
+            stage.style.setProperty('--h', p.landscape ? o.short : o.long);
+        }
+        if (o.short) roomButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.roomFormat === id)));
+    };
+    radios.forEach((r) => r.addEventListener('change', () => set(r.value)));
+    if (new URLSearchParams(location.search).get('option') === 'replique' && p.options[1]) set(p.options[1].id);
+    roomButtons.forEach((b) => b.addEventListener('click', () => set(b.dataset.roomFormat)));
+    // the painting's photographs and the room preview: a swipeable track, the thumbnails follow it
+    const track = document.querySelector('.pdp__track');
+    const thumbs = document.querySelector('.pdp__thumbs');
+    if (track && thumbs) {
+        const buttons = [...thumbs.querySelectorAll('button')];
+        const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        buttons.forEach((b, k) => b.addEventListener('click', () => track.scrollTo({ left: k * track.clientWidth, behavior: smooth })));
+        // the track is as tall as the slide in view, so the room's format bar leaves no gap under the photo
+        const slides = [...track.children];
+        const fit = (k) => { track.style.height = slides[k].offsetHeight + 'px'; };
+        addEventListener('resize', () => fit(Math.round(track.scrollLeft / track.clientWidth)), { passive: true });
+        addEventListener('load', () => fit(0));
+        let tick = 0;
+        track.addEventListener('scroll', () => {
+            cancelAnimationFrame(tick);
+            tick = requestAnimationFrame(() => {
+                const k = Math.round(track.scrollLeft / track.clientWidth);
+                buttons.forEach((o, i) => o.setAttribute('aria-pressed', String(i === k)));
+                fit(k);
+            });
+        }, { passive: true });
+    }
+    const add = () => {
+        const o = current();
+        const lines = readCart();
+        if (lines.some((l) => l.slug === p.slug && l.opt === o.id)) return false;
+        lines.push({ slug: p.slug, name: p.name, image: p.image, opt: o.id, kind: o.kind, size: o.size, price: o.price || null });
+        writeCart(lines);
+        return true;
+    };
+    const said = info.querySelector('[data-added]');
+    info.querySelector('[data-add]').addEventListener('click', () => {
+        const o = current();
+        const fresh = add();
+        said.textContent = fresh ? `${p.name}, ${o.kind.toLowerCase()} ${o.size} : ajouté au panier.` : 'Déjà dans votre panier.';
+        said.hidden = false;
+    });
+    info.querySelector('[data-order]').addEventListener('click', () => { add(); window.__openCart?.(); });
+})();
+
+/* works: each painting grows from a small frame to full size as it reaches the screen (damped, one at a time) */
+(function works() {
+    const items = [...document.querySelectorAll('[data-rw]')];
+    if (!items.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const state = items.map((el) => ({ el, img: el.querySelector('.rw__img'), meta: el.querySelector('.rw__meta'), s: 0.5, m: 0 }));
+    const clamp = (v) => Math.max(0, Math.min(1, v));
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+    let raf = 0;
+    const frame = () => {
+        raf = 0;
+        let moving = false;
+        const vh = innerHeight;
+        for (const it of state) {
+            const r = it.el.getBoundingClientRect();
+            if (r.bottom < -vh * 0.2 || r.top > vh * 1.2) continue;
+            const enter = clamp(1 - r.top / vh);                                  // 0 below the screen, 1 once pinned
+            const leave = clamp(1 - (r.bottom - vh) / (vh * 0.25));                // fades the title just before the pin ends
+            const targetS = 0.5 + 0.5 * ease(clamp(enter * 1.15));
+            const targetM = ease(clamp((enter - 0.55) / 0.35)) * (1 - ease(leave));
+            it.s += (targetS - it.s) * 0.12;
+            it.m += (targetM - it.m) * 0.14;
+            if (Math.abs(targetS - it.s) > 0.001 || Math.abs(targetM - it.m) > 0.002) moving = true;
+            it.img.style.setProperty('--s', it.s.toFixed(4));
+            it.meta.style.setProperty('--m', it.m.toFixed(3));
+        }
+        if (moving) raf = requestAnimationFrame(frame);
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    addEventListener('scroll', kick, { passive: true });
+    addEventListener('resize', kick);
+    kick();
+})();
+
+/* hero: as the first painting rises over it, the pinned top fades and blurs away */
+(function heroFade() {
+    const stack = document.querySelector('.hero--home .hero__stack');
+    if (!stack || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    const apply = () => {
+        raf = 0;
+        const p = Math.max(0, Math.min(1, scrollY / (innerHeight * 0.85)));
+        if (p >= 1) { stack.style.visibility = 'hidden'; return; }
+        stack.style.visibility = '';
+        const e = p * p * (3 - 2 * p);                         // smoothstep: soft start, soft end
+        stack.style.opacity = (1 - Math.pow(e, 0.8)).toFixed(3);
+        stack.style.filter = e ? `blur(${(e * e * 22).toFixed(2)}px)` : '';   // the blur builds late, so text stays readable at first
+        stack.style.transform = `translate3d(0, ${(-e * 36).toFixed(1)}px, 0) scale(${(1 - e * 0.035).toFixed(4)})`;
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(apply); }, { passive: true });
+    apply();
+})();
