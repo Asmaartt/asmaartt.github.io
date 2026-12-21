@@ -15,7 +15,7 @@ const IMG_IN = path.join(ROOT, 'img');
 const IMG_OUT = path.join(OUT, 'img');
 const WIDTHS = [800, 1600, 2400];
 // photographs of people and the logo keep their whole frame; every painting photograph is cropped to its canvas
-const KEEP_FRAME = new Set(['profile.jpeg', 'Art.jpeg', 'logo.png', 'background.png', 'amine.jpg', 'dorothee.jpg', 'houdaifa.jpg', 'judith.jpg', 'laurent.jpg', 'sandra.jpg']);
+const KEEP_FRAME = new Set(['profile.jpeg', 'hero.jpeg', 'Art.jpeg', 'logo.png', 'background.png', 'amine.jpg', 'dorothee.jpg', 'houdaifa.jpg', 'judith.jpg', 'laurent.jpg', 'sandra.jpg']);
 
 const newer = async (out, src) => existsSync(out) && (await stat(out)).mtimeMs >= (await stat(src)).mtimeMs;
 

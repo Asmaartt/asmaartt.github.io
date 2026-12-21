@@ -134,6 +134,14 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: var(--display-weight
 .nav__toggle[aria-expanded="true"] i::before { transform: translateY(3px) rotate(45deg); }
 .nav__toggle[aria-expanded="true"] i::after { transform: translateY(-3px) rotate(-45deg); }
 
+/* home: the navigation sits on the photo, in white, until the page is scrolled */
+.nav--over:not(.is-scrolled) :is(.nav__links a, .nav__social a, .nav__toggle, .nav__cart) { color: #fff; }
+.nav--over:not(.is-scrolled) .nav__logo img { filter: brightness(0) invert(1); }
+.nav--over:not(.is-scrolled) .nav__count { background: #fff; color: var(--ink); }
+html:has(.menu.is-open) .nav--over:not(.is-scrolled) :is(.nav__links a, .nav__toggle, .nav__cart) { color: var(--ink); }
+html:has(.menu.is-open) .nav--over:not(.is-scrolled) .nav__logo img { filter: none; }
+html:has(.menu.is-open) .nav--over:not(.is-scrolled) .nav__count { background: var(--ink); color: var(--bg); }
+
 .menu {
     position: fixed; inset: 0; z-index: 55; background: var(--bg);
     display: flex; flex-direction: column; justify-content: center; gap: var(--s-7);
@@ -161,9 +169,10 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: var(--display-weight
 
 /* works: each painting opens from a small frame to full size as it reaches the screen, one at a time, then scrolls away */
 .rws { border-top: 1px solid var(--line); }
-.rw { display: block; height: 290svh; }
+.rw { display: block; height: 230svh; }
+.rw:last-child { height: 160svh; }
 .rw__stage { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; padding: var(--nav-h) var(--pad) var(--s-5); background: var(--bg); isolation: isolate; overflow: clip; }
-.rw__img { display: block; height: calc(100svh - var(--nav-h) - 240px); margin-bottom: 170px; max-width: 100%; transform: scale(var(--s, 1)); will-change: transform; }
+.rw__img { display: block; height: calc(100svh - var(--nav-h) - 240px); margin-bottom: 170px; max-width: 100%; transform: scale(var(--s, 1)); opacity: var(--o, 1); filter: blur(var(--b, 0px)); will-change: transform, opacity; }
 .rw__img picture { display: block; height: 100%; }
 .rw__img img { height: 100%; width: auto; max-width: 100%; object-fit: contain; margin-inline: auto; }
 .rw__meta { position: absolute; left: var(--pad); right: var(--pad); bottom: var(--s-5); display: grid; gap: var(--s-3); opacity: var(--m, 1); transform: translateY(calc((1 - var(--m, 1)) * 24px)); z-index: 2; }
@@ -238,16 +247,15 @@ html.js .reveal:not(.is-in) img { clip-path: inset(100% 0 0 0); scale: 1.12; }
     .hero--home { position: sticky; top: 0; z-index: 0; }
     .hero--home ~ * { position: relative; z-index: 1; background: var(--bg); }
 }
-/* home hero: the title, with the artist in a small circle to its right */
-.hero--home { min-height: 100svh; padding-bottom: var(--s-6); }
-.hero__stack { display: grid; gap: var(--s-6); align-content: center; min-height: calc(100svh - var(--nav-h) - var(--s-6)); }
-.hero__top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); }
-.hero--home h1 { font-size: clamp(2.4rem, 11vw, 4.5rem); line-height: .98; }
-.hero--home .hero__art { flex: none; display: block; width: clamp(104px, 30vw, 150px); }
-.hero--home .hero__work { display: block; aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
-.hero--home .hero__work picture { display: block; height: 100%; }
-.hero--home .hero__work img { width: 100%; height: 100%; object-fit: cover; transform-origin: 54% 46%; transform: scale(1.5); transition: transform 1.6s var(--ease-cine); }
-.hero--home .hero__art:hover img { transform: scale(1.4); }
+/* home hero: a full-width photo band, then the title and the statement below it */
+.hero--home { min-height: 100svh; padding-top: 0; padding-bottom: var(--s-5); flex-direction: column; align-items: stretch; }
+.hero__band { position: relative; display: block; flex: none; height: max(25svh, 200px); overflow: clip; }
+.hero__band::after { content: ""; position: absolute; inset: 0 0 auto; height: 60%; background: linear-gradient(rgba(0,0,0,.5), transparent); pointer-events: none; }
+.hero__band picture { display: block; height: 100%; }
+.hero__band img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 56%; }
+.hero--home .hero__stack { display: grid; gap: var(--s-4); align-content: center; flex: 1; min-height: 0; padding-block: var(--s-5); }
+.hero__top { display: block; }
+.hero--home h1 { font-size: clamp(2rem, 8vw, 4.5rem); line-height: .98; }
 .hero--home .hero__text { display: grid; gap: var(--s-4); }
 .explore { display: grid; justify-items: center; gap: var(--s-4); text-align: center; }
 .explore__label { font-family: var(--font-display); font-size: clamp(1.5rem, 5vw, 2.25rem); line-height: 1.1; }
@@ -257,14 +265,16 @@ html.js .reveal:not(.is-in) img { clip-path: inset(100% 0 0 0); scale: 1.12; }
 @keyframes explore-bob { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { .explore__ring svg { animation: none; } }
 .hero__foot { display: grid; justify-items: center; padding-top: var(--s-5); border-top: 1px solid var(--line); }
-.hero__quote p { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.3; max-width: 30ch; color: var(--muted); }
+.hero__quote p { font-family: var(--font-display); font-size: min(1.5rem, 4vw); line-height: 1.3; color: var(--muted); text-wrap: balance; }
 @media (min-width: 900px) {
-    .hero__stack { gap: var(--s-7); }
-    .hero--home h1 { font-size: clamp(3.5rem, 10.5vw, 12rem); line-height: .92; }
-    .hero--home .hero__art { width: clamp(150px, 17vw, 280px); }
+    .hero--home .hero__stack { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-7); row-gap: var(--s-3); align-items: center; }
+    .hero--home .hero__foot { grid-column: 2; grid-row: 1 / span 2; border-top: 0; padding-top: 0; }
+    .hero--home .hero__text { grid-template-columns: minmax(0, 1fr); }
+    .hero--home .explore { gap: var(--s-3); }
+    .explore__ring { width: 64px; height: 64px; }
+    .hero--home h1 { font-size: clamp(2.75rem, 5.6vw, 7rem); line-height: .95; }
     .hero--home .hero__text { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--s-6); }
     .hero--home .hero__text .eyebrow { grid-column: 1 / -1; }
-    .hero__quote p { font-size: 1.5rem; max-width: 34ch; }
 }
 .hero + .section { border-top: 0; }
 .latest { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-7) var(--gutter); }

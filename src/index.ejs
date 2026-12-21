@@ -21,12 +21,10 @@
 <% const scroll = paints.filter(p => p.available).slice(0, 8); %>
 <main id="main">
     <section class="hero hero--home" data-enter aria-labelledby="hero-h">
+        <a class="hero__band" data-enter-media href="bio.html" aria-label="Asma, artiste peintre, voir la biographie"><%- pic('/img/hero.jpeg', { alt: 'Asma, artiste peintre, tenant sa toile', sizes: '100vw', lazy: false }) %></a>
         <div class="wrap hero__stack">
             <div class="hero__top">
                 <h1 id="hero-h">Artiste Peintre Autodidacte</h1>
-                <a class="hero__art" data-enter-media href="bio.html" aria-label="Asma, artiste peintre, voir la biographie">
-                    <span class="hero__work"><%- pic('/img/profile.jpeg', { alt: 'Asma, artiste peintre', sizes: '240px', lazy: false }) %></span>
-                </a>
             </div>
             <div class="hero__text">
                 <p class="eyebrow">Asmaart · Acrylique sur toile</p>
