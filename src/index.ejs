@@ -30,9 +30,13 @@
                 <p class="eyebrow">Asmaart · Acrylique sur toile</p>
                 <blockquote class="hero__quote"><p><%= bio.replace(/[«»]/g, '').trim() %></p></blockquote>
             </div>
-            <div class="hero__foot">
-                <a class="explore" href="#parcours" aria-label="Découvrir les toiles"><span class="explore__label">Entrez dans mon univers</span><span class="explore__ring" aria-hidden="true"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg></span></a>
-            </div>
+        </div>
+    </section>
+
+    <section class="gate" data-gate>
+        <div class="gate__stage">
+            <div class="gate__photo" aria-hidden="true"><%- pic('/img/hero.jpeg', { alt: '', sizes: '100vw', lazy: true }) %></div>
+            <a class="explore" href="#parcours" aria-label="Découvrir les toiles"><span class="explore__label">Entrez dans mon univers</span><span class="explore__ring" aria-hidden="true"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg></span></a>
         </div>
     </section>
 

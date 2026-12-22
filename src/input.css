@@ -242,36 +242,41 @@ html.js .reveal:not(.is-in) img { clip-path: inset(100% 0 0 0); scale: 1.12; }
 
 /* ------------------------------------------------------------------ home: latest works hung on one line, like a gallery wall */
 .section { border-top: 1px solid var(--line); }
-/* the home hero stays pinned while the first painting rises over it, so there is no empty scroll between the two */
-@media (min-height: 640px) {
-    .hero--home { position: sticky; top: 0; z-index: 0; }
-    .hero--home ~ * { position: relative; z-index: 1; background: var(--bg); }
-}
+/* "Entrez dans mon univers": the ring opens as you scroll until the photograph fills the whole page */
+.gate { position: relative; height: 260svh; }
+.gate + .rws { position: relative; z-index: 2; margin-top: -95svh; }
+.gate__stage { position: sticky; top: 0; height: 100svh; overflow: clip; display: grid; place-items: start center; padding-top: 14svh; }
+.gate__photo { position: absolute; inset: 0; clip-path: circle(var(--r, 0px) at 50% var(--cy, 50%)); }
+.gate__photo picture { display: block; height: 100%; }
+.gate__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; transform: scale(var(--z, 1.3)); }
+.gate__photo::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .38); }
+.gate .explore { position: relative; z-index: 1; }
+.gate .explore__label { transition: color .3s var(--ease); }
+.gate .explore.is-full .explore__label { color: #fff; }
 /* home hero: a full-width photo band, then the title and the statement below it */
-.hero--home { min-height: 100svh; padding-top: 0; padding-bottom: var(--s-5); flex-direction: column; align-items: stretch; }
+.hero--home { min-height: 0; padding-top: 0; padding-bottom: var(--s-4); flex-direction: column; align-items: stretch; }
 .hero__band { position: relative; display: block; flex: none; height: max(25svh, 200px); overflow: clip; }
 .hero__band::after { content: ""; position: absolute; inset: 0 0 auto; height: 60%; background: linear-gradient(rgba(0,0,0,.5), transparent); pointer-events: none; }
 .hero__band picture { display: block; height: 100%; }
 .hero__band img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 56%; }
-.hero--home .hero__stack { display: grid; gap: var(--s-4); align-content: center; flex: 1; min-height: 0; padding-block: var(--s-5); }
+.hero--home .hero__stack { display: grid; gap: var(--s-4); align-content: start; flex: 1; min-height: 0; padding-top: var(--s-7); }
 .hero__top { display: block; }
 .hero--home h1 { font-size: clamp(2rem, 8vw, 4.5rem); line-height: .98; }
 .hero--home .hero__text { display: grid; gap: var(--s-4); }
 .explore { display: grid; justify-items: center; gap: var(--s-4); text-align: center; }
 .explore__label { font-family: var(--font-display); font-size: clamp(1.5rem, 5vw, 2.25rem); line-height: 1.1; }
 .explore__ring { display: grid; place-items: center; width: 84px; height: 84px; border: 1px solid var(--ink); border-radius: 50%; overflow: hidden; transition: background-color .4s var(--ease), color .4s var(--ease); }
-.explore__ring svg { animation: explore-bob 2.2s var(--ease-cine) infinite; }
-.explore:hover .explore__ring { background: var(--ink); color: var(--bg); }
+.explore__ring { position: relative; }
+.explore__ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--ink); transform: scale(var(--p, 0)); }
+.explore__ring svg { position: relative; animation: explore-bob 2.2s var(--ease-cine) infinite; transition: color .2s; }
+.explore.is-full .explore__ring svg { color: var(--bg); }
+.explore__label { transform: translateY(calc(var(--p, 0) * -10px)); letter-spacing: calc(var(--p, 0) * .06em); }
+.explore:hover .explore__ring::before { transform: scale(1); }
+.explore:hover .explore__ring svg { color: var(--bg); }
 @keyframes explore-bob { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { .explore__ring svg { animation: none; } }
-.hero__foot { display: grid; justify-items: center; padding-top: var(--s-5); border-top: 1px solid var(--line); }
 .hero__quote p { font-family: var(--font-display); font-size: min(1.5rem, 4vw); line-height: 1.3; color: var(--muted); text-wrap: balance; }
 @media (min-width: 900px) {
-    .hero--home .hero__stack { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-7); row-gap: var(--s-3); align-items: center; }
-    .hero--home .hero__foot { grid-column: 2; grid-row: 1 / span 2; border-top: 0; padding-top: 0; }
-    .hero--home .hero__text { grid-template-columns: minmax(0, 1fr); }
-    .hero--home .explore { gap: var(--s-3); }
-    .explore__ring { width: 64px; height: 64px; }
     .hero--home h1 { font-size: clamp(2.75rem, 5.6vw, 7rem); line-height: .95; }
     .hero--home .hero__text { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--s-6); }
     .hero--home .hero__text .eyebrow { grid-column: 1 / -1; }
