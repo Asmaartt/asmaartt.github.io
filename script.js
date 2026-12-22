@@ -38,11 +38,10 @@ document.addEventListener('click', (e) => {
     if (!nav) return;
     let last = window.scrollY, up = 0;
     const band = nav.classList.contains('nav--over') ? document.querySelector('.hero__band') : null;
-    const next = band ? document.getElementById('parcours') : null;
     const update = () => {
         const y = window.scrollY;
-        // on the home page the bar stays transparent over the photo and turns solid once the page content reaches the foot of the photo
-        const solid = band ? next.getBoundingClientRect().top <= band.getBoundingClientRect().bottom : y > 24;
+        // on the home page the bar stays transparent over the photo and turns solid once the photo has scrolled up under it
+        const solid = band ? band.offsetHeight - y <= nav.offsetHeight : y > 24;
         nav.classList.toggle('is-scrolled', solid);
         const menuOpen = document.getElementById('menu-container')?.classList.contains('is-open');
         // back only after a real scroll upwards: a focus, a layout shift or a small jump must not bring it back
@@ -53,6 +52,36 @@ document.addEventListener('click', (e) => {
     };
     update();
     window.addEventListener('scroll', update, { passive: true });
+})();
+
+// home: "Entrez dans mon univers" - the ring opens as you scroll until the photograph fills the whole page
+(function gate() {
+    const g = document.querySelector('[data-gate]');
+    const ring = g && g.querySelector('.explore__ring');
+    if (!g || !ring || reduced) return;
+    const photo = g.querySelector('.gate__photo'), cta = g.querySelector('.explore');
+    let raf = 0;
+    const ease = (t) => t * t * (3 - 2 * t);
+    const apply = () => {
+        raf = 0;
+        const vw = innerWidth, vh = innerHeight, r0 = g.getBoundingClientRect();
+        const p = Math.max(0, Math.min(1, -r0.top / Math.max(1, r0.height - vh)));
+        const rr = ring.getBoundingClientRect(), cy = rr.top + rr.height / 2 - r0.top - Math.max(0, 0);
+        const reach = Math.hypot(vw / 2, vh) * 1.05;
+        const open = ease(Math.max(0, Math.min(1, (p - 0.06) / 0.5)));
+        const away = ease(Math.max(0, (p - 0.55) / 0.35));       // then the photograph melts into the white page as the first painting rises
+        photo.style.setProperty('--cy', (rr.top + rr.height / 2).toFixed(0) + 'px');
+        photo.style.setProperty('--r', (open * reach).toFixed(1) + 'px');
+        photo.style.setProperty('--z', (1.3 - 0.3 * open - 0.06 * away).toFixed(4));
+        photo.style.opacity = (1 - away).toFixed(3);
+        photo.style.filter = away ? `blur(${(away * 14).toFixed(1)}px)` : '';
+        cta.style.opacity = Math.max(0, 1 - Math.max(0, (p - 0.45) / 0.2)).toFixed(3);
+        cta.style.setProperty('--p', Math.min(1, p * 8).toFixed(3));
+        cta.classList.toggle('is-full', p > 0.2);
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(apply); }, { passive: true });
+    addEventListener('resize', apply);
+    apply();
 })();
 
 // each painting is unveiled once, from its foot, as it comes on screen
@@ -269,20 +298,4 @@ function renderCart(lines = readCart()) {
 })();
 
 /* hero: as the first painting rises over it, the pinned top fades and blurs away */
-(function heroFade() {
-    const stack = document.querySelector('.hero--home .hero__stack');
-    if (!stack || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let raf = 0;
-    const apply = () => {
-        raf = 0;
-        const p = Math.max(0, Math.min(1, scrollY / (innerHeight * 0.85)));
-        if (p >= 1) { stack.style.visibility = 'hidden'; return; }
-        stack.style.visibility = '';
-        const e = p * p * (3 - 2 * p);                         // smoothstep: soft start, soft end
-        stack.style.opacity = (1 - Math.pow(e, 0.8)).toFixed(3);
-        stack.style.filter = e ? `blur(${(e * e * 22).toFixed(2)}px)` : '';   // the blur builds late, so text stays readable at first
-        stack.style.transform = `translate3d(0, ${(-e * 36).toFixed(1)}px, 0) scale(${(1 - e * 0.035).toFixed(4)})`;
-    };
-    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(apply); }, { passive: true });
-    apply();
-})();
+
