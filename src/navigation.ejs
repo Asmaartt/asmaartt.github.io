@@ -6,6 +6,7 @@
     </a>
     <nav class="nav__links" aria-label="Navigation principale">
       <a href="index.html" <%- page === 'index' ? 'aria-current="page"' : '' %>>Accueil</a>
+      <a href="gallery.html" <%- page === 'gallery' ? 'aria-current="page"' : page === 'toile' ? 'aria-current="true"' : '' %>>Galerie</a>
       <a href="custom.html" <%- page === 'custom' ? 'aria-current="page"' : '' %>>Peinture personnalisée</a>
       <a href="bio.html" <%- page === 'bio' ? 'aria-current="page"' : '' %>>Biographie</a>
       <a href="#contact">Contact</a>
@@ -25,6 +26,7 @@
 <div id="menu-container" class="menu">
     <nav aria-label="Menu mobile">
       <a href="index.html" <%- page === 'index' ? 'aria-current="page"' : '' %>>Accueil</a>
+      <a href="gallery.html" <%- page === 'gallery' ? 'aria-current="page"' : page === 'toile' ? 'aria-current="true"' : '' %>>Galerie</a>
       <a href="custom.html" <%- page === 'custom' ? 'aria-current="page"' : '' %>>Peinture personnalisée</a>
       <a href="bio.html" <%- page === 'bio' ? 'aria-current="page"' : '' %>>Biographie</a>
       <a href="#contact">Contact</a>

@@ -12,7 +12,7 @@
     <meta name="author" content="Asmaart">
     <meta property="og:title" content="Biographie - Asmaart">
     <meta property="og:description" content="Asma, artiste peintre autodidacte marocaine née en 1997.">
-    <meta property="og:image" content="<%= big(biography_image) %>">
+    <meta property="og:image" content="<%= site + big(biography_image) %>">
 <%- include('head') %>
 </head>
 <body>
@@ -38,7 +38,7 @@
                 <p><%= paragraph %></p>
                 <% }) %>
                 <div class="cta-row">
-                    <a class="cta" href="index.html#parcours"><span>Découvrir les toiles</span><i aria-hidden="true"></i></a>
+                    <a class="cta" href="gallery.html"><span>Découvrir les toiles</span><i aria-hidden="true"></i></a>
                     <a class="cta cta--alt" href="#contact"><span>Me contacter</span><i aria-hidden="true"></i></a>
                 </div>
             </div>

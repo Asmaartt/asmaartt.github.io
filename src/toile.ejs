@@ -10,7 +10,7 @@
     <meta name="author" content="Asmaart">
     <meta property="og:title" content="<%= item.name %> - Asmaart">
     <meta property="og:description" content="Peinture acrylique originale et répliques en plusieurs formats.">
-    <meta property="og:image" content="<%= big(item.pictures[0]) %>">
+    <meta property="og:image" content="<%= site + big(item.pictures[0]) %>">
 <%- include('head') %>
 </head>
 <body>
@@ -35,7 +35,7 @@
 <main id="main">
     <section class="pdp" aria-labelledby="pdp-h">
         <div class="wrap grid12 pdp__grid">
-            <a class="pdp__back" href="index.html#parcours">Toutes les toiles</a>
+            <a class="pdp__back" href="gallery.html">Toutes les toiles</a>
             <div class="pdp__gallery">
                 <div class="pdp__track reveal" style="--ar: <%= (d.w / d.h).toFixed(4) %>" tabindex="0" role="region" aria-roledescription="carrousel" aria-label="Photos de <%= item.name %>">
                     <% item.pictures.forEach(function(pic_, k) { %>
@@ -92,7 +92,7 @@
 
     <section class="section" aria-labelledby="more-h">
         <div class="wrap">
-            <div class="section__head"><div><p class="eyebrow">À voir aussi</p><h2 id="more-h">Autres toiles</h2></div><a class="link" href="index.html#parcours">Retour aux toiles</a></div>
+            <div class="section__head"><div><p class="eyebrow">À voir aussi</p><h2 id="more-h">Autres toiles</h2></div><a class="link" href="gallery.html">Toute la galerie</a></div>
             <div class="more">
                 <% next.forEach(function(r) { %>
                 <a class="more__item" href="toile-<%= r.slug %>.html">

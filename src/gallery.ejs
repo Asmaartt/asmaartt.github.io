@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr" data-type="product" data-motion>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerie - Asmaart | Artiste Peintre Autodidacte</title>
+    <meta name="description" content="Toutes les toiles d'Asmaart : peintures acryliques originales, disponibles aussi en réplique peinte à la main.">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="French">
+    <meta name="author" content="Asmaart">
+    <meta property="og:title" content="Galerie - Asmaart">
+    <meta property="og:description" content="Peintures acryliques originales et répliques peintes à la main.">
+    <meta property="og:image" content="<%= site + big(paints[0].pictures[0]) %>">
+<%- include('head') %>
+</head>
+<body>
+<%- include('navigation', {page: 'gallery'}) %>
+<main id="main">
+    <section class="hero hero--title hero--compact" data-enter aria-labelledby="hero-h">
+        <div class="wrap grid12 hero__grid">
+            <h1 id="hero-h">Galerie</h1>
+            <div class="hero__aside">
+                <p class="lead">Chaque toile existe en original et en réplique peinte à la main.</p>
+                <p class="eyebrow">Acrylique sur toile</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section gallery" aria-label="Toutes les toiles">
+        <ul class="wrap latest">
+            <% paints.forEach(function(paint, i) { const d = dims(paint.pictures[0]); const wide = d.w > d.h; %>
+            <li class="piece<%= wide ? ' piece--wide' : '' %>">
+                <a class="piece__link" href="toile-<%= paint.slug %>.html">
+                    <span class="piece__media m-zoom"><%- pic(paint.pictures[0], { alt: '', sizes: wide ? '92vw' : '(min-width: 640px) 46vw, 92vw', lazy: i > 0 }) %></span>
+                    <span class="piece__info">
+                        <span class="piece__name"><%= paint.name %></span>
+                        <span class="piece__price"><%= paint.cm ? `${paint.cm.short} x ${paint.cm.long} cm · ` : '' %><%= !paint.available ? 'Original vendu' : paint.price ? paint.price.toLocaleString('fr-FR') + ' €' : 'Prix sur demande' %></span>
+                    </span>
+                </a>
+            </li>
+            <% }) %>
+        </ul>
+    </section>
+
+    <%- include('contact') %>
+</main>
+<%- include('footer') %>
+</body>
+</html>

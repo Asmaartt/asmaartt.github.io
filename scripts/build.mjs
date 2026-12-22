@@ -1,4 +1,4 @@
-// Builds the static site into public/: web images (trimmed, resized, WebP), the four pages, the CSS.
+// Builds the static site into public/: web images (trimmed, resized, WebP), the pages, the CSS.
 // Usage: node scripts/build.mjs        (npm run build)
 import { readFile, writeFile, mkdir, readdir, stat, cp, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -13,6 +13,7 @@ const OUT = path.join(ROOT, 'public');
 const SRC = path.join(ROOT, 'src');
 const IMG_IN = path.join(ROOT, 'img');
 const IMG_OUT = path.join(OUT, 'img');
+const SITE = `https://${(await readFile(path.join(ROOT, 'CNAME'), 'utf8')).trim()}`;
 const WIDTHS = [800, 1600, 2400];
 // photographs of people and the logo keep their whole frame; every painting photograph is cropped to its canvas
 const KEEP_FRAME = new Set(['profile.jpeg', 'hero.jpeg', 'Art.jpeg', 'logo.png', 'background.png', 'amine.jpg', 'dorothee.jpg', 'houdaifa.jpg', 'judith.jpg', 'laurent.jpg', 'sandra.jpg']);
@@ -97,7 +98,7 @@ async function pages(manifest) {
     const dims = (src) => { const m = manifest[String(src).toLowerCase()]; return m ? { w: m.w, h: m.h } : { w: 3, h: 4 }; };
     const helpers = { pic: picture(manifest), big: large(manifest), views, dims, slug: slugify, v: Date.now().toString(36) };
     const render = async (tpl, locals, out) => {
-        const html = await ejs.renderFile(path.join(SRC, `${tpl}.ejs`), { ...locals, ...helpers }, { root: SRC });
+        const html = await ejs.renderFile(path.join(SRC, `${tpl}.ejs`), { ...locals, ...helpers, site: SITE, url: `${SITE}/${out === 'index.html' ? '' : out}` }, { root: SRC });
         await writeFile(path.join(OUT, out), html);
     };
     const custom = await data('custom');
@@ -109,10 +110,11 @@ async function pages(manifest) {
     });
     for (const f of await readdir(OUT)) if (f.endsWith('.html')) await rm(path.join(OUT, f));
     await render('index', await data('index', 'gallery', 'repliques').then((d) => ({ ...d, paints: shop.paints })), 'index.html');
+    await render('gallery', { ...custom, ...shop }, 'gallery.html');
     await render('custom', custom, 'custom.html');
     await render('bio', custom, 'bio.html');
     for (const item of shop.paints) await render('toile', { ...shop, item }, `toile-${item.slug}.html`);
-    console.log(`pages: ${3 + shop.paints.length}`);
+    console.log(`pages: ${4 + shop.paints.length}`);
 }
 
 async function main() {

@@ -10,7 +10,6 @@ function toggleMenu(force) {
     button.setAttribute('aria-expanded', String(open));
     button.querySelector('span').textContent = open ? 'Fermer' : 'Menu';
     menu.classList.toggle('is-open', open);
-    document.body.style.overflow = open ? 'hidden' : '';
     if (open) document.getElementById('nav')?.classList.remove('is-hidden');
     else button.focus({ preventScroll: true });
 }
@@ -57,27 +56,29 @@ document.addEventListener('click', (e) => {
 // home: "Entrez dans mon univers" - the ring opens as you scroll until the photograph fills the whole page
 (function gate() {
     const g = document.querySelector('[data-gate]');
-    const ring = g && g.querySelector('.explore__ring');
-    if (!g || !ring || reduced) return;
-    const photo = g.querySelector('.gate__photo'), cta = g.querySelector('.explore');
+    if (!g || reduced) return;
+    const photo = g.querySelector('.gate__photo'), cta = g.querySelector('.explore'), ring = g.querySelector('.explore__ring');
     let raf = 0;
+    const clamp = (t) => Math.max(0, Math.min(1, t));
     const ease = (t) => t * t * (3 - 2 * t);
     const apply = () => {
         raf = 0;
-        const vw = innerWidth, vh = innerHeight, r0 = g.getBoundingClientRect();
-        const p = Math.max(0, Math.min(1, -r0.top / Math.max(1, r0.height - vh)));
-        const rr = ring.getBoundingClientRect(), cy = rr.top + rr.height / 2 - r0.top - Math.max(0, 0);
-        const reach = Math.hypot(vw / 2, vh) * 1.05;
-        const open = ease(Math.max(0, Math.min(1, (p - 0.06) / 0.5)));
-        const away = ease(Math.max(0, (p - 0.55) / 0.35));       // then the photograph melts into the white page as the first painting rises
-        photo.style.setProperty('--cy', (rr.top + rr.height / 2).toFixed(0) + 'px');
-        photo.style.setProperty('--r', (open * reach).toFixed(1) + 'px');
-        photo.style.setProperty('--z', (1.3 - 0.3 * open - 0.06 * away).toFixed(4));
+        const vh = innerHeight, box = g.getBoundingClientRect(), stage = photo.parentElement.getBoundingClientRect(), rr = ring.getBoundingClientRect();
+        const t = -box.top / vh;                                 // screens scrolled since the section was pinned; negative before
+        const open = ease(clamp((t + 0.35) / 0.95));             // starts while the section is still arriving, so no scroll feels empty
+        const away = ease(clamp((t - 0.7) / 0.5));               // then the photograph melts into the white page as the first painting rises
+        const cy = rr.top + rr.height / 2 - stage.top;
+        photo.style.setProperty('--cy', cy.toFixed(0) + 'px');
+        photo.style.setProperty('--r', (open * Math.hypot(innerWidth / 2, vh - cy) * 1.05).toFixed(1) + 'px');
+        photo.style.setProperty('--z', (1.3 - 0.3 * open).toFixed(4));
         photo.style.opacity = (1 - away).toFixed(3);
-        photo.style.filter = away ? `blur(${(away * 14).toFixed(1)}px)` : '';
-        cta.style.opacity = Math.max(0, 1 - Math.max(0, (p - 0.45) / 0.2)).toFixed(3);
-        cta.style.setProperty('--p', Math.min(1, p * 8).toFixed(3));
-        cta.classList.toggle('is-full', p > 0.2);
+        const gone = clamp((t - 0.4) / 0.25);
+        cta.style.opacity = (1 - gone).toFixed(3);
+        cta.style.visibility = gone === 1 ? 'hidden' : '';
+        const ink = clamp((t + 0.35) / 0.12);
+        cta.style.setProperty('--p', ink.toFixed(3));
+        cta.classList.toggle('is-inked', ink > 0.3);             // arrow turns white
+        cta.classList.toggle('is-full', open > 0.12);            // the photograph is behind the words: they turn white
     };
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(apply); }, { passive: true });
     addEventListener('resize', apply);
@@ -171,11 +172,10 @@ function renderCart(lines = readCart()) {
 (function cart() {
     const dlg = document.getElementById('cart');
     if (!dlg) return;
-    const open = () => { renderCart(); if (!dlg.open) { dlg.showModal(); document.body.style.overflow = 'hidden'; } };
+    const open = () => { renderCart(); if (!dlg.open) { dlg.showModal(); } };
     document.querySelectorAll('[data-cart-open]').forEach((b) => b.addEventListener('click', open));
     dlg.querySelector('[data-cart-close]').addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener('close', () => { document.body.style.overflow = ''; });
     dlg.querySelector('[data-cart-send]').addEventListener('click', () => {
         const lines = readCart();
         if (!lines.length) return;
@@ -274,7 +274,7 @@ function renderCart(lines = readCart()) {
             if (r.bottom < -vh * 0.2 || r.top > vh * 1.2) continue;
             const enter = clamp(1 - r.top / vh);                                  // 0 below the screen, 1 once pinned
             // the painting lets go before the page carries it away; the last one just scrolls off, so the page never looks stuck
-            const out = it.last ? 0 : clamp((vh * 1.5 - r.bottom) / (vh * 0.8));
+            const out = it.last ? 0 : clamp((vh * 1.5 - r.bottom) / (vh * 0.5));
             const held = clamp(-r.top / Math.max(1, r.height - vh));              // 0 to 1 while pinned: a slow drift keeps it alive
             const targetS = 0.5 + 0.5 * ease(clamp(enter * 1.15));
             const targetO = ease(clamp(enter * 1.7)) * (1 - ease(out));
@@ -297,5 +297,4 @@ function renderCart(lines = readCart()) {
     kick();
 })();
 
-/* hero: as the first painting rises over it, the pinned top fades and blurs away */
 
