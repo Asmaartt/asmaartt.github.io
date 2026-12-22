@@ -37,13 +37,17 @@ document.addEventListener('click', (e) => {
     const nav = document.getElementById('nav');
     if (!nav) return;
     let last = window.scrollY, up = 0;
+    const band = nav.classList.contains('nav--over') ? document.querySelector('.hero__band') : null;
+    const next = band ? document.getElementById('parcours') : null;
     const update = () => {
         const y = window.scrollY;
-        nav.classList.toggle('is-scrolled', y > 24);
+        // on the home page the bar stays transparent over the photo and turns solid once the page content reaches the foot of the photo
+        const solid = band ? next.getBoundingClientRect().top <= band.getBoundingClientRect().bottom : y > 24;
+        nav.classList.toggle('is-scrolled', solid);
         const menuOpen = document.getElementById('menu-container')?.classList.contains('is-open');
         // back only after a real scroll upwards: a focus, a layout shift or a small jump must not bring it back
         up = y < last ? up + (last - y) : 0;
-        if (y > 400 && y > last + 4 && !menuOpen) nav.classList.add('is-hidden');
+        if (y > 400 && solid && y > last + 4 && !menuOpen) nav.classList.add('is-hidden');
         else if (up > 60 || y <= 400 || menuOpen) nav.classList.remove('is-hidden');
         last = y;
     };
@@ -228,7 +232,7 @@ function renderCart(lines = readCart()) {
 (function works() {
     const items = [...document.querySelectorAll('[data-rw]')];
     if (!items.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const state = items.map((el) => ({ el, img: el.querySelector('.rw__img'), meta: el.querySelector('.rw__meta'), s: 0.5, m: 0 }));
+    const state = items.map((el, k) => ({ last: k === items.length - 1, el, img: el.querySelector('.rw__img'), meta: el.querySelector('.rw__meta'), s: 0.5, m: 0, o: 0, l: 0 }));
     const clamp = (v) => Math.max(0, Math.min(1, v));
     const ease = (t) => 1 - Math.pow(1 - t, 3);
     let raf = 0;
@@ -240,13 +244,20 @@ function renderCart(lines = readCart()) {
             const r = it.el.getBoundingClientRect();
             if (r.bottom < -vh * 0.2 || r.top > vh * 1.2) continue;
             const enter = clamp(1 - r.top / vh);                                  // 0 below the screen, 1 once pinned
-            const leave = clamp(1 - (r.bottom - vh) / (vh * 0.25));                // fades the title just before the pin ends
+            // the painting lets go before the page carries it away; the last one just scrolls off, so the page never looks stuck
+            const out = it.last ? 0 : clamp((vh * 1.5 - r.bottom) / (vh * 0.8));
+            const held = clamp(-r.top / Math.max(1, r.height - vh));              // 0 to 1 while pinned: a slow drift keeps it alive
             const targetS = 0.5 + 0.5 * ease(clamp(enter * 1.15));
-            const targetM = ease(clamp((enter - 0.55) / 0.35)) * (1 - ease(leave));
+            const targetO = ease(clamp(enter * 1.7)) * (1 - ease(out));
+            const targetM = ease(clamp((enter - 0.55) / 0.35)) * (1 - ease(clamp(out * 2.2)));
             it.s += (targetS - it.s) * 0.12;
+            it.o += (targetO - it.o) * 0.12;
+            it.l += (out - it.l) * 0.12;
             it.m += (targetM - it.m) * 0.14;
-            if (Math.abs(targetS - it.s) > 0.001 || Math.abs(targetM - it.m) > 0.002) moving = true;
-            it.img.style.setProperty('--s', it.s.toFixed(4));
+            if (Math.abs(targetS - it.s) > 0.001 || Math.abs(targetO - it.o) > 0.002 || Math.abs(out - it.l) > 0.002 || Math.abs(targetM - it.m) > 0.002) moving = true;
+            it.img.style.setProperty('--s', (it.s * (1 + 0.07 * ease(it.l) + 0.035 * held)).toFixed(4));
+            it.img.style.setProperty('--o', it.o.toFixed(3));
+            it.img.style.setProperty('--b', (ease(it.l) * 6).toFixed(2) + 'px');
             it.meta.style.setProperty('--m', it.m.toFixed(3));
         }
         if (moving) raf = requestAnimationFrame(frame);
