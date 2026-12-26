@@ -420,6 +420,7 @@ main [data-moment="pinned-chapters"] .mo-pc__text h2 { text-wrap: balance; }
 .cart__line b { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; }
 .cart__line span { font: 11px var(--font-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .cart__remove { min-height: 44px; padding: 0 var(--s-2); background: none; border: 0; cursor: pointer; font: 11px var(--font-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.cart [hidden] { display: none; }
 .cart__foot { display: grid; gap: var(--s-3); padding: var(--s-5); border-top: 1px solid var(--line); }
 .cart__total { display: flex; justify-content: space-between; align-items: baseline; font: 12px var(--font-ui); letter-spacing: .16em; text-transform: uppercase; }
 .cart__total b { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; letter-spacing: 0; text-transform: none; }

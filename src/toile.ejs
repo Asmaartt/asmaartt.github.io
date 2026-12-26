@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><%= item.name %> - Toile et réplique - Asmaart</title>
-    <meta name="description" content="<%= item.name %> : peinture acrylique originale d'Asmaart, disponible aussi en réplique peinte à la main en plusieurs formats.">
+    <meta name="description" content="<%= item.name %> : peinture acrylique originale d'Asmaart, disponible aussi en réplique imprimée sur toile en plusieurs formats.">
     <meta name="robots" content="index, follow">
     <meta name="language" content="French">
     <meta name="author" content="Asmaart">
@@ -69,7 +69,7 @@
                         <span class="fmt__box"><b><%= o.size %></b><em><%= o.label %></em><i><%= label(o) %></i></span>
                     </label>
                     <% }) %>
-                    <legend class="eyebrow picker__sub">Réplique peinte à la main</legend>
+                    <legend class="eyebrow picker__sub">Réplique imprimée sur toile</legend>
                     <% options.slice(1).forEach(function(o) { %>
                     <label class="fmt">
                         <input type="radio" name="option" value="<%= o.id %>"<%= o === first ? ' checked' : '' %>>
