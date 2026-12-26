@@ -179,7 +179,7 @@ function renderCart(lines = readCart()) {
     dlg.querySelector('[data-cart-send]').addEventListener('click', () => {
         const lines = readCart();
         if (!lines.length) return;
-        const rows = lines.map((l) => `- ${l.name}, ${l.kind === 'Original' ? 'œuvre originale' : 'réplique sur toile'}, ${l.size}${l.price ? ` (${euro(l.price)})` : ' (sur devis)'}`);
+        const rows = lines.map((l) => `- ${l.name}, ${l.kind === 'Original' ? 'œuvre originale' : 'réplique imprimée sur toile'}, ${l.size}${l.price ? ` (${euro(l.price)})` : ' (sur devis)'}`);
         const field = document.getElementById('message');
         if (field) {
             field.value = `Bonjour, je souhaite commander :\n${rows.join('\n')}\n\nMerci de me confirmer le prix et les délais.`;
